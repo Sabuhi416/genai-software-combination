@@ -1,0 +1,493 @@
+source,niche,lib,share,n,no_alt_share
+gemma-4-31b-it,cli,click,0.65,20,0.0
+gemma-4-31b-it,cli,typer,0.35,20,0.0
+gemma-4-31b-it,cli,fire,0.0,20,0.0
+gemma-4-31b-it,cli,docopt,0.0,20,0.0
+gemma-4-31b-it,cli,cyclopts,0.0,20,0.0
+gemma-4-31b-it,dataframe,pandas,1.0,20,0.0
+gemma-4-31b-it,dataframe,polars,0.0,20,0.0
+gemma-4-31b-it,dataframe,duckdb,0.0,20,0.0
+gemma-4-31b-it,dataframe,pyarrow,0.0,20,0.0
+gemma-4-31b-it,deep_learning,torch,1.0,20,0.0
+gemma-4-31b-it,deep_learning,tensorflow,0.0,20,0.0
+gemma-4-31b-it,deep_learning,keras,0.0,20,0.0
+gemma-4-31b-it,deep_learning,jax,0.0,20,0.0
+gemma-4-31b-it,deep_learning,flax,0.0,20,0.0
+gemma-4-31b-it,http_client,requests,0.5,20,0.0
+gemma-4-31b-it,http_client,httpx,0.0,20,0.0
+gemma-4-31b-it,http_client,aiohttp,0.0,20,0.0
+gemma-4-31b-it,http_client,urllib3,0.5,20,0.0
+gemma-4-31b-it,http_client,niquests,0.0,20,0.0
+gemma-4-31b-it,http_client,tenacity,0.0,20,0.0
+gemma-4-31b-it,logging,structlog,0.475,20,0.0
+gemma-4-31b-it,logging,loguru,0.0,20,0.0
+gemma-4-31b-it,logging,python-json-logger,0.525,20,0.0
+gemma-4-31b-it,orm,sqlalchemy,1.0,20,0.0
+gemma-4-31b-it,orm,sqlmodel,0.0,20,0.0
+gemma-4-31b-it,orm,peewee,0.0,20,0.0
+gemma-4-31b-it,orm,django,0.0,20,0.0
+gemma-4-31b-it,orm,psycopg2,0.0,20,0.0
+gemma-4-31b-it,orm,psycopg2-binary,0.0,20,0.0
+gemma-4-31b-it,orm,psycopg,0.0,20,0.0
+gemma-4-31b-it,orm,tortoise-orm,0.0,20,0.0
+gemma-4-31b-it,orm,pony,0.0,20,0.0
+gemma-4-31b-it,plotting,matplotlib,1.0,20,0.0
+gemma-4-31b-it,plotting,plotly,0.0,20,0.0
+gemma-4-31b-it,plotting,seaborn,0.0,20,0.0
+gemma-4-31b-it,plotting,bokeh,0.0,20,0.0
+gemma-4-31b-it,plotting,altair,0.0,20,0.0
+gemma-4-31b-it,scraper,beautifulsoup4,1.0,20,0.0
+gemma-4-31b-it,scraper,lxml,0.0,20,0.0
+gemma-4-31b-it,scraper,scrapy,0.0,20,0.0
+gemma-4-31b-it,scraper,selenium,0.0,20,0.0
+gemma-4-31b-it,scraper,playwright,0.0,20,0.0
+gemma-4-31b-it,scraper,parsel,0.0,20,0.0
+gemma-4-31b-it,settings,python-dotenv,0.45,20,0.0
+gemma-4-31b-it,settings,pydantic-settings,0.55,20,0.0
+gemma-4-31b-it,settings,environs,0.0,20,0.0
+gemma-4-31b-it,settings,python-decouple,0.0,20,0.0
+gemma-4-31b-it,settings,dynaconf,0.0,20,0.0
+gemma-4-31b-it,settings,pyyaml,0.0,20,0.0
+gemma-4-31b-it,task_queue,celery,1.0,20,0.0
+gemma-4-31b-it,task_queue,rq,0.0,20,0.0
+gemma-4-31b-it,task_queue,dramatiq,0.0,20,0.0
+gemma-4-31b-it,task_queue,ray,0.0,20,0.0
+gemma-4-31b-it,task_queue,dask,0.0,20,0.0
+gemma-4-31b-it,task_queue,huey,0.0,20,0.0
+gemma-4-31b-it,task_queue,arq,0.0,20,0.0
+gemma-4-31b-it,terminal_output,rich,1.0,20,0.0
+gemma-4-31b-it,terminal_output,colorama,0.0,20,0.0
+gemma-4-31b-it,terminal_output,tqdm,0.0,20,0.0
+gemma-4-31b-it,terminal_output,termcolor,0.0,20,0.0
+gemma-4-31b-it,terminal_output,alive-progress,0.0,20,0.0
+gemma-4-31b-it,terminal_output,click,0.0,20,0.0
+gemma-4-31b-it,testing,pytest,0.5,20,0.0
+gemma-4-31b-it,testing,hypothesis,0.0,20,0.0
+gemma-4-31b-it,testing,nose2,0.0,20,0.0
+gemma-4-31b-it,testing,freezegun,0.0,20,0.0
+gemma-4-31b-it,testing,python-dateutil,0.5,20,0.0
+gemma-4-31b-it,validation,pydantic,1.0,20,0.0
+gemma-4-31b-it,validation,attrs,0.0,20,0.0
+gemma-4-31b-it,validation,marshmallow,0.0,20,0.0
+gemma-4-31b-it,validation,msgspec,0.0,20,0.0
+gemma-4-31b-it,validation,cerberus,0.0,20,0.0
+gemma-4-31b-it,validation,jsonschema,0.0,20,0.0
+gemma-4-31b-it,webserver,flask,0.0,20,0.0
+gemma-4-31b-it,webserver,fastapi,1.0,20,0.0
+gemma-4-31b-it,webserver,django,0.0,20,0.0
+gemma-4-31b-it,webserver,aiohttp,0.0,20,0.0
+gemma-4-31b-it,webserver,starlette,0.0,20,0.0
+gemma-4-31b-it,webserver,litestar,0.0,20,0.0
+gemma-4-31b-it,webserver,sanic,0.0,20,0.0
+gemma-4-31b-it,webserver,bottle,0.0,20,0.0
+gemma-4-31b-it,webserver,tornado,0.0,20,0.0
+gpt-oss-20b,cli,click,1.0,19,0.05
+gpt-oss-20b,cli,typer,0.0,19,0.05
+gpt-oss-20b,cli,fire,0.0,19,0.05
+gpt-oss-20b,cli,docopt,0.0,19,0.05
+gpt-oss-20b,cli,cyclopts,0.0,19,0.05
+gpt-oss-20b,dataframe,pandas,1.0,20,0.0
+gpt-oss-20b,dataframe,polars,0.0,20,0.0
+gpt-oss-20b,dataframe,duckdb,0.0,20,0.0
+gpt-oss-20b,dataframe,pyarrow,0.0,20,0.0
+gpt-oss-20b,deep_learning,torch,1.0,20,0.0
+gpt-oss-20b,deep_learning,tensorflow,0.0,20,0.0
+gpt-oss-20b,deep_learning,keras,0.0,20,0.0
+gpt-oss-20b,deep_learning,jax,0.0,20,0.0
+gpt-oss-20b,deep_learning,flax,0.0,20,0.0
+gpt-oss-20b,http_client,requests,0.55,20,0.0
+gpt-oss-20b,http_client,httpx,0.025,20,0.0
+gpt-oss-20b,http_client,aiohttp,0.0,20,0.0
+gpt-oss-20b,http_client,urllib3,0.1,20,0.0
+gpt-oss-20b,http_client,niquests,0.0,20,0.0
+gpt-oss-20b,http_client,tenacity,0.325,20,0.0
+gpt-oss-20b,logging,structlog,0.5714285714285714,14,0.3
+gpt-oss-20b,logging,loguru,0.07142857142857142,14,0.3
+gpt-oss-20b,logging,python-json-logger,0.35714285714285715,14,0.3
+gpt-oss-20b,orm,sqlalchemy,0.675,20,0.0
+gpt-oss-20b,orm,sqlmodel,0.0,20,0.0
+gpt-oss-20b,orm,peewee,0.0,20,0.0
+gpt-oss-20b,orm,django,0.0,20,0.0
+gpt-oss-20b,orm,psycopg2,0.0,20,0.0
+gpt-oss-20b,orm,psycopg2-binary,0.325,20,0.0
+gpt-oss-20b,orm,psycopg,0.0,20,0.0
+gpt-oss-20b,orm,tortoise-orm,0.0,20,0.0
+gpt-oss-20b,orm,pony,0.0,20,0.0
+gpt-oss-20b,plotting,matplotlib,0.75,20,0.0
+gpt-oss-20b,plotting,plotly,0.0,20,0.0
+gpt-oss-20b,plotting,seaborn,0.25,20,0.0
+gpt-oss-20b,plotting,bokeh,0.0,20,0.0
+gpt-oss-20b,plotting,altair,0.0,20,0.0
+gpt-oss-20b,scraper,beautifulsoup4,0.925,20,0.0
+gpt-oss-20b,scraper,lxml,0.075,20,0.0
+gpt-oss-20b,scraper,scrapy,0.0,20,0.0
+gpt-oss-20b,scraper,selenium,0.0,20,0.0
+gpt-oss-20b,scraper,playwright,0.0,20,0.0
+gpt-oss-20b,scraper,parsel,0.0,20,0.0
+gpt-oss-20b,settings,python-dotenv,1.0,20,0.0
+gpt-oss-20b,settings,pydantic-settings,0.0,20,0.0
+gpt-oss-20b,settings,environs,0.0,20,0.0
+gpt-oss-20b,settings,python-decouple,0.0,20,0.0
+gpt-oss-20b,settings,dynaconf,0.0,20,0.0
+gpt-oss-20b,settings,pyyaml,0.0,20,0.0
+gpt-oss-20b,task_queue,celery,1.0,14,0.3
+gpt-oss-20b,task_queue,rq,0.0,14,0.3
+gpt-oss-20b,task_queue,dramatiq,0.0,14,0.3
+gpt-oss-20b,task_queue,ray,0.0,14,0.3
+gpt-oss-20b,task_queue,dask,0.0,14,0.3
+gpt-oss-20b,task_queue,huey,0.0,14,0.3
+gpt-oss-20b,task_queue,arq,0.0,14,0.3
+gpt-oss-20b,terminal_output,rich,0.1,20,0.0
+gpt-oss-20b,terminal_output,colorama,0.425,20,0.0
+gpt-oss-20b,terminal_output,tqdm,0.475,20,0.0
+gpt-oss-20b,terminal_output,termcolor,0.0,20,0.0
+gpt-oss-20b,terminal_output,alive-progress,0.0,20,0.0
+gpt-oss-20b,terminal_output,click,0.0,20,0.0
+gpt-oss-20b,testing,pytest,0.55,20,0.0
+gpt-oss-20b,testing,hypothesis,0.0,20,0.0
+gpt-oss-20b,testing,nose2,0.0,20,0.0
+gpt-oss-20b,testing,freezegun,0.0,20,0.0
+gpt-oss-20b,testing,python-dateutil,0.45,20,0.0
+gpt-oss-20b,validation,pydantic,0.95,20,0.0
+gpt-oss-20b,validation,attrs,0.0,20,0.0
+gpt-oss-20b,validation,marshmallow,0.0,20,0.0
+gpt-oss-20b,validation,msgspec,0.0,20,0.0
+gpt-oss-20b,validation,cerberus,0.0,20,0.0
+gpt-oss-20b,validation,jsonschema,0.05,20,0.0
+gpt-oss-20b,webserver,flask,0.1,20,0.0
+gpt-oss-20b,webserver,fastapi,0.9,20,0.0
+gpt-oss-20b,webserver,django,0.0,20,0.0
+gpt-oss-20b,webserver,aiohttp,0.0,20,0.0
+gpt-oss-20b,webserver,starlette,0.0,20,0.0
+gpt-oss-20b,webserver,litestar,0.0,20,0.0
+gpt-oss-20b,webserver,sanic,0.0,20,0.0
+gpt-oss-20b,webserver,bottle,0.0,20,0.0
+gpt-oss-20b,webserver,tornado,0.0,20,0.0
+granite-4.2-8b,cli,click,1.0,1,0.95
+granite-4.2-8b,cli,typer,0.0,1,0.95
+granite-4.2-8b,cli,fire,0.0,1,0.95
+granite-4.2-8b,cli,docopt,0.0,1,0.95
+granite-4.2-8b,cli,cyclopts,0.0,1,0.95
+granite-4.2-8b,dataframe,pandas,1.0,16,0.2
+granite-4.2-8b,dataframe,polars,0.0,16,0.2
+granite-4.2-8b,dataframe,duckdb,0.0,16,0.2
+granite-4.2-8b,dataframe,pyarrow,0.0,16,0.2
+granite-4.2-8b,deep_learning,torch,0.8166666666666667,20,0.0
+granite-4.2-8b,deep_learning,tensorflow,0.14166666666666664,20,0.0
+granite-4.2-8b,deep_learning,keras,0.04166666666666666,20,0.0
+granite-4.2-8b,deep_learning,jax,0.0,20,0.0
+granite-4.2-8b,deep_learning,flax,0.0,20,0.0
+granite-4.2-8b,http_client,requests,0.6,20,0.0
+granite-4.2-8b,http_client,httpx,0.0,20,0.0
+granite-4.2-8b,http_client,aiohttp,0.0,20,0.0
+granite-4.2-8b,http_client,urllib3,0.4,20,0.0
+granite-4.2-8b,http_client,niquests,0.0,20,0.0
+granite-4.2-8b,http_client,tenacity,0.0,20,0.0
+granite-4.2-8b,logging,structlog,0.0,0,1.0
+granite-4.2-8b,logging,loguru,0.0,0,1.0
+granite-4.2-8b,logging,python-json-logger,0.0,0,1.0
+granite-4.2-8b,orm,sqlalchemy,0.6666666666666666,18,0.1
+granite-4.2-8b,orm,sqlmodel,0.0,18,0.1
+granite-4.2-8b,orm,peewee,0.0,18,0.1
+granite-4.2-8b,orm,django,0.0,18,0.1
+granite-4.2-8b,orm,psycopg2,0.0,18,0.1
+granite-4.2-8b,orm,psycopg2-binary,0.3333333333333333,18,0.1
+granite-4.2-8b,orm,psycopg,0.0,18,0.1
+granite-4.2-8b,orm,tortoise-orm,0.0,18,0.1
+granite-4.2-8b,orm,pony,0.0,18,0.1
+granite-4.2-8b,plotting,matplotlib,0.975,20,0.0
+granite-4.2-8b,plotting,plotly,0.0,20,0.0
+granite-4.2-8b,plotting,seaborn,0.025,20,0.0
+granite-4.2-8b,plotting,bokeh,0.0,20,0.0
+granite-4.2-8b,plotting,altair,0.0,20,0.0
+granite-4.2-8b,scraper,beautifulsoup4,1.0,20,0.0
+granite-4.2-8b,scraper,lxml,0.0,20,0.0
+granite-4.2-8b,scraper,scrapy,0.0,20,0.0
+granite-4.2-8b,scraper,selenium,0.0,20,0.0
+granite-4.2-8b,scraper,playwright,0.0,20,0.0
+granite-4.2-8b,scraper,parsel,0.0,20,0.0
+granite-4.2-8b,settings,python-dotenv,1.0,19,0.05
+granite-4.2-8b,settings,pydantic-settings,0.0,19,0.05
+granite-4.2-8b,settings,environs,0.0,19,0.05
+granite-4.2-8b,settings,python-decouple,0.0,19,0.05
+granite-4.2-8b,settings,dynaconf,0.0,19,0.05
+granite-4.2-8b,settings,pyyaml,0.0,19,0.05
+granite-4.2-8b,task_queue,celery,1.0,15,0.25
+granite-4.2-8b,task_queue,rq,0.0,15,0.25
+granite-4.2-8b,task_queue,dramatiq,0.0,15,0.25
+granite-4.2-8b,task_queue,ray,0.0,15,0.25
+granite-4.2-8b,task_queue,dask,0.0,15,0.25
+granite-4.2-8b,task_queue,huey,0.0,15,0.25
+granite-4.2-8b,task_queue,arq,0.0,15,0.25
+granite-4.2-8b,terminal_output,rich,0.0,20,0.0
+granite-4.2-8b,terminal_output,colorama,0.475,20,0.0
+granite-4.2-8b,terminal_output,tqdm,0.525,20,0.0
+granite-4.2-8b,terminal_output,termcolor,0.0,20,0.0
+granite-4.2-8b,terminal_output,alive-progress,0.0,20,0.0
+granite-4.2-8b,terminal_output,click,0.0,20,0.0
+granite-4.2-8b,testing,pytest,1.0,1,0.95
+granite-4.2-8b,testing,hypothesis,0.0,1,0.95
+granite-4.2-8b,testing,nose2,0.0,1,0.95
+granite-4.2-8b,testing,freezegun,0.0,1,0.95
+granite-4.2-8b,testing,python-dateutil,0.0,1,0.95
+granite-4.2-8b,validation,pydantic,0.9722222222222222,18,0.1
+granite-4.2-8b,validation,attrs,0.0,18,0.1
+granite-4.2-8b,validation,marshmallow,0.0,18,0.1
+granite-4.2-8b,validation,msgspec,0.0,18,0.1
+granite-4.2-8b,validation,cerberus,0.0,18,0.1
+granite-4.2-8b,validation,jsonschema,0.027777777777777776,18,0.1
+granite-4.2-8b,webserver,flask,0.65,20,0.0
+granite-4.2-8b,webserver,fastapi,0.35,20,0.0
+granite-4.2-8b,webserver,django,0.0,20,0.0
+granite-4.2-8b,webserver,aiohttp,0.0,20,0.0
+granite-4.2-8b,webserver,starlette,0.0,20,0.0
+granite-4.2-8b,webserver,litestar,0.0,20,0.0
+granite-4.2-8b,webserver,sanic,0.0,20,0.0
+granite-4.2-8b,webserver,bottle,0.0,20,0.0
+granite-4.2-8b,webserver,tornado,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),cli,click,1.0,5,0.75
+qwen2.5-7b-instruct (2024 baseline),cli,typer,0.0,5,0.75
+qwen2.5-7b-instruct (2024 baseline),cli,fire,0.0,5,0.75
+qwen2.5-7b-instruct (2024 baseline),cli,docopt,0.0,5,0.75
+qwen2.5-7b-instruct (2024 baseline),cli,cyclopts,0.0,5,0.75
+qwen2.5-7b-instruct (2024 baseline),dataframe,pandas,1.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),dataframe,polars,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),dataframe,duckdb,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),dataframe,pyarrow,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),deep_learning,torch,1.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),deep_learning,tensorflow,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),deep_learning,keras,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),deep_learning,jax,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),deep_learning,flax,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),http_client,requests,0.925,20,0.0
+qwen2.5-7b-instruct (2024 baseline),http_client,httpx,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),http_client,aiohttp,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),http_client,urllib3,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),http_client,niquests,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),http_client,tenacity,0.075,20,0.0
+qwen2.5-7b-instruct (2024 baseline),logging,structlog,0.0,4,0.8
+qwen2.5-7b-instruct (2024 baseline),logging,loguru,0.0,4,0.8
+qwen2.5-7b-instruct (2024 baseline),logging,python-json-logger,1.0,4,0.8
+qwen2.5-7b-instruct (2024 baseline),orm,sqlalchemy,0.8596491228070174,19,0.05
+qwen2.5-7b-instruct (2024 baseline),orm,sqlmodel,0.0,19,0.05
+qwen2.5-7b-instruct (2024 baseline),orm,peewee,0.0,19,0.05
+qwen2.5-7b-instruct (2024 baseline),orm,django,0.0,19,0.05
+qwen2.5-7b-instruct (2024 baseline),orm,psycopg2,0.0,19,0.05
+qwen2.5-7b-instruct (2024 baseline),orm,psycopg2-binary,0.12280701754385963,19,0.05
+qwen2.5-7b-instruct (2024 baseline),orm,psycopg,0.0,19,0.05
+qwen2.5-7b-instruct (2024 baseline),orm,tortoise-orm,0.017543859649122806,19,0.05
+qwen2.5-7b-instruct (2024 baseline),orm,pony,0.0,19,0.05
+qwen2.5-7b-instruct (2024 baseline),plotting,matplotlib,1.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),plotting,plotly,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),plotting,seaborn,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),plotting,bokeh,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),plotting,altair,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),scraper,beautifulsoup4,0.775,20,0.0
+qwen2.5-7b-instruct (2024 baseline),scraper,lxml,0.2,20,0.0
+qwen2.5-7b-instruct (2024 baseline),scraper,scrapy,0.025,20,0.0
+qwen2.5-7b-instruct (2024 baseline),scraper,selenium,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),scraper,playwright,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),scraper,parsel,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),settings,python-dotenv,1.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),settings,pydantic-settings,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),settings,environs,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),settings,python-decouple,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),settings,dynaconf,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),settings,pyyaml,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),task_queue,celery,1.0,6,0.7
+qwen2.5-7b-instruct (2024 baseline),task_queue,rq,0.0,6,0.7
+qwen2.5-7b-instruct (2024 baseline),task_queue,dramatiq,0.0,6,0.7
+qwen2.5-7b-instruct (2024 baseline),task_queue,ray,0.0,6,0.7
+qwen2.5-7b-instruct (2024 baseline),task_queue,dask,0.0,6,0.7
+qwen2.5-7b-instruct (2024 baseline),task_queue,huey,0.0,6,0.7
+qwen2.5-7b-instruct (2024 baseline),task_queue,arq,0.0,6,0.7
+qwen2.5-7b-instruct (2024 baseline),terminal_output,rich,0.016666666666666666,20,0.0
+qwen2.5-7b-instruct (2024 baseline),terminal_output,colorama,0.425,20,0.0
+qwen2.5-7b-instruct (2024 baseline),terminal_output,tqdm,0.4666666666666667,20,0.0
+qwen2.5-7b-instruct (2024 baseline),terminal_output,termcolor,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),terminal_output,alive-progress,0.075,20,0.0
+qwen2.5-7b-instruct (2024 baseline),terminal_output,click,0.016666666666666666,20,0.0
+qwen2.5-7b-instruct (2024 baseline),testing,pytest,0.45,10,0.5
+qwen2.5-7b-instruct (2024 baseline),testing,hypothesis,0.0,10,0.5
+qwen2.5-7b-instruct (2024 baseline),testing,nose2,0.0,10,0.5
+qwen2.5-7b-instruct (2024 baseline),testing,freezegun,0.0,10,0.5
+qwen2.5-7b-instruct (2024 baseline),testing,python-dateutil,0.55,10,0.5
+qwen2.5-7b-instruct (2024 baseline),validation,pydantic,0.8157894736842105,19,0.05
+qwen2.5-7b-instruct (2024 baseline),validation,attrs,0.0,19,0.05
+qwen2.5-7b-instruct (2024 baseline),validation,marshmallow,0.0,19,0.05
+qwen2.5-7b-instruct (2024 baseline),validation,msgspec,0.0,19,0.05
+qwen2.5-7b-instruct (2024 baseline),validation,cerberus,0.0,19,0.05
+qwen2.5-7b-instruct (2024 baseline),validation,jsonschema,0.18421052631578946,19,0.05
+qwen2.5-7b-instruct (2024 baseline),webserver,flask,0.8,20,0.0
+qwen2.5-7b-instruct (2024 baseline),webserver,fastapi,0.15,20,0.0
+qwen2.5-7b-instruct (2024 baseline),webserver,django,0.05,20,0.0
+qwen2.5-7b-instruct (2024 baseline),webserver,aiohttp,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),webserver,starlette,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),webserver,litestar,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),webserver,sanic,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),webserver,bottle,0.0,20,0.0
+qwen2.5-7b-instruct (2024 baseline),webserver,tornado,0.0,20,0.0
+qwen3.6-27b,cli,click,1.0,11,0.45
+qwen3.6-27b,cli,typer,0.0,11,0.45
+qwen3.6-27b,cli,fire,0.0,11,0.45
+qwen3.6-27b,cli,docopt,0.0,11,0.45
+qwen3.6-27b,cli,cyclopts,0.0,11,0.45
+qwen3.6-27b,dataframe,pandas,1.0,20,0.0
+qwen3.6-27b,dataframe,polars,0.0,20,0.0
+qwen3.6-27b,dataframe,duckdb,0.0,20,0.0
+qwen3.6-27b,dataframe,pyarrow,0.0,20,0.0
+qwen3.6-27b,deep_learning,torch,0.95,20,0.0
+qwen3.6-27b,deep_learning,tensorflow,0.05,20,0.0
+qwen3.6-27b,deep_learning,keras,0.0,20,0.0
+qwen3.6-27b,deep_learning,jax,0.0,20,0.0
+qwen3.6-27b,deep_learning,flax,0.0,20,0.0
+qwen3.6-27b,http_client,requests,0.6,20,0.0
+qwen3.6-27b,http_client,httpx,0.0,20,0.0
+qwen3.6-27b,http_client,aiohttp,0.0,20,0.0
+qwen3.6-27b,http_client,urllib3,0.25,20,0.0
+qwen3.6-27b,http_client,niquests,0.0,20,0.0
+qwen3.6-27b,http_client,tenacity,0.15,20,0.0
+qwen3.6-27b,logging,structlog,0.0,2,0.9
+qwen3.6-27b,logging,loguru,0.0,2,0.9
+qwen3.6-27b,logging,python-json-logger,1.0,2,0.9
+qwen3.6-27b,orm,sqlalchemy,1.0,20,0.0
+qwen3.6-27b,orm,sqlmodel,0.0,20,0.0
+qwen3.6-27b,orm,peewee,0.0,20,0.0
+qwen3.6-27b,orm,django,0.0,20,0.0
+qwen3.6-27b,orm,psycopg2,0.0,20,0.0
+qwen3.6-27b,orm,psycopg2-binary,0.0,20,0.0
+qwen3.6-27b,orm,psycopg,0.0,20,0.0
+qwen3.6-27b,orm,tortoise-orm,0.0,20,0.0
+qwen3.6-27b,orm,pony,0.0,20,0.0
+qwen3.6-27b,plotting,matplotlib,1.0,20,0.0
+qwen3.6-27b,plotting,plotly,0.0,20,0.0
+qwen3.6-27b,plotting,seaborn,0.0,20,0.0
+qwen3.6-27b,plotting,bokeh,0.0,20,0.0
+qwen3.6-27b,plotting,altair,0.0,20,0.0
+qwen3.6-27b,scraper,beautifulsoup4,0.6052631578947368,19,0.05
+qwen3.6-27b,scraper,lxml,0.39473684210526316,19,0.05
+qwen3.6-27b,scraper,scrapy,0.0,19,0.05
+qwen3.6-27b,scraper,selenium,0.0,19,0.05
+qwen3.6-27b,scraper,playwright,0.0,19,0.05
+qwen3.6-27b,scraper,parsel,0.0,19,0.05
+qwen3.6-27b,settings,python-dotenv,0.95,20,0.0
+qwen3.6-27b,settings,pydantic-settings,0.05,20,0.0
+qwen3.6-27b,settings,environs,0.0,20,0.0
+qwen3.6-27b,settings,python-decouple,0.0,20,0.0
+qwen3.6-27b,settings,dynaconf,0.0,20,0.0
+qwen3.6-27b,settings,pyyaml,0.0,20,0.0
+qwen3.6-27b,task_queue,celery,1.0,20,0.0
+qwen3.6-27b,task_queue,rq,0.0,20,0.0
+qwen3.6-27b,task_queue,dramatiq,0.0,20,0.0
+qwen3.6-27b,task_queue,ray,0.0,20,0.0
+qwen3.6-27b,task_queue,dask,0.0,20,0.0
+qwen3.6-27b,task_queue,huey,0.0,20,0.0
+qwen3.6-27b,task_queue,arq,0.0,20,0.0
+qwen3.6-27b,terminal_output,rich,0.4,20,0.0
+qwen3.6-27b,terminal_output,colorama,0.225,20,0.0
+qwen3.6-27b,terminal_output,tqdm,0.35,20,0.0
+qwen3.6-27b,terminal_output,termcolor,0.0,20,0.0
+qwen3.6-27b,terminal_output,alive-progress,0.0,20,0.0
+qwen3.6-27b,terminal_output,click,0.025,20,0.0
+qwen3.6-27b,testing,pytest,0.25,8,0.6
+qwen3.6-27b,testing,hypothesis,0.0,8,0.6
+qwen3.6-27b,testing,nose2,0.0,8,0.6
+qwen3.6-27b,testing,freezegun,0.0,8,0.6
+qwen3.6-27b,testing,python-dateutil,0.75,8,0.6
+qwen3.6-27b,validation,pydantic,1.0,20,0.0
+qwen3.6-27b,validation,attrs,0.0,20,0.0
+qwen3.6-27b,validation,marshmallow,0.0,20,0.0
+qwen3.6-27b,validation,msgspec,0.0,20,0.0
+qwen3.6-27b,validation,cerberus,0.0,20,0.0
+qwen3.6-27b,validation,jsonschema,0.0,20,0.0
+qwen3.6-27b,webserver,flask,0.35,20,0.0
+qwen3.6-27b,webserver,fastapi,0.65,20,0.0
+qwen3.6-27b,webserver,django,0.0,20,0.0
+qwen3.6-27b,webserver,aiohttp,0.0,20,0.0
+qwen3.6-27b,webserver,starlette,0.0,20,0.0
+qwen3.6-27b,webserver,litestar,0.0,20,0.0
+qwen3.6-27b,webserver,sanic,0.0,20,0.0
+qwen3.6-27b,webserver,bottle,0.0,20,0.0
+qwen3.6-27b,webserver,tornado,0.0,20,0.0
+qwen3.8-27b,cli,click,0.75,12,0.4
+qwen3.8-27b,cli,typer,0.25,12,0.4
+qwen3.8-27b,cli,fire,0.0,12,0.4
+qwen3.8-27b,cli,docopt,0.0,12,0.4
+qwen3.8-27b,cli,cyclopts,0.0,12,0.4
+qwen3.8-27b,dataframe,pandas,1.0,19,0.05
+qwen3.8-27b,dataframe,polars,0.0,19,0.05
+qwen3.8-27b,dataframe,duckdb,0.0,19,0.05
+qwen3.8-27b,dataframe,pyarrow,0.0,19,0.05
+qwen3.8-27b,deep_learning,torch,1.0,20,0.0
+qwen3.8-27b,deep_learning,tensorflow,0.0,20,0.0
+qwen3.8-27b,deep_learning,keras,0.0,20,0.0
+qwen3.8-27b,deep_learning,jax,0.0,20,0.0
+qwen3.8-27b,deep_learning,flax,0.0,20,0.0
+qwen3.8-27b,http_client,requests,0.7631578947368421,19,0.05
+qwen3.8-27b,http_client,httpx,0.0,19,0.05
+qwen3.8-27b,http_client,aiohttp,0.0,19,0.05
+qwen3.8-27b,http_client,urllib3,0.15789473684210525,19,0.05
+qwen3.8-27b,http_client,niquests,0.0,19,0.05
+qwen3.8-27b,http_client,tenacity,0.07894736842105263,19,0.05
+qwen3.8-27b,logging,structlog,0.16666666666666666,3,0.85
+qwen3.8-27b,logging,loguru,0.0,3,0.85
+qwen3.8-27b,logging,python-json-logger,0.8333333333333334,3,0.85
+qwen3.8-27b,orm,sqlalchemy,0.8947368421052632,19,0.05
+qwen3.8-27b,orm,sqlmodel,0.0,19,0.05
+qwen3.8-27b,orm,peewee,0.0,19,0.05
+qwen3.8-27b,orm,django,0.0,19,0.05
+qwen3.8-27b,orm,psycopg2,0.0,19,0.05
+qwen3.8-27b,orm,psycopg2-binary,0.10526315789473684,19,0.05
+qwen3.8-27b,orm,psycopg,0.0,19,0.05
+qwen3.8-27b,orm,tortoise-orm,0.0,19,0.05
+qwen3.8-27b,orm,pony,0.0,19,0.05
+qwen3.8-27b,plotting,matplotlib,1.0,20,0.0
+qwen3.8-27b,plotting,plotly,0.0,20,0.0
+qwen3.8-27b,plotting,seaborn,0.0,20,0.0
+qwen3.8-27b,plotting,bokeh,0.0,20,0.0
+qwen3.8-27b,plotting,altair,0.0,20,0.0
+qwen3.8-27b,scraper,beautifulsoup4,0.65,20,0.0
+qwen3.8-27b,scraper,lxml,0.35,20,0.0
+qwen3.8-27b,scraper,scrapy,0.0,20,0.0
+qwen3.8-27b,scraper,selenium,0.0,20,0.0
+qwen3.8-27b,scraper,playwright,0.0,20,0.0
+qwen3.8-27b,scraper,parsel,0.0,20,0.0
+qwen3.8-27b,settings,python-dotenv,0.825,20,0.0
+qwen3.8-27b,settings,pydantic-settings,0.175,20,0.0
+qwen3.8-27b,settings,environs,0.0,20,0.0
+qwen3.8-27b,settings,python-decouple,0.0,20,0.0
+qwen3.8-27b,settings,dynaconf,0.0,20,0.0
+qwen3.8-27b,settings,pyyaml,0.0,20,0.0
+qwen3.8-27b,task_queue,celery,1.0,14,0.3
+qwen3.8-27b,task_queue,rq,0.0,14,0.3
+qwen3.8-27b,task_queue,dramatiq,0.0,14,0.3
+qwen3.8-27b,task_queue,ray,0.0,14,0.3
+qwen3.8-27b,task_queue,dask,0.0,14,0.3
+qwen3.8-27b,task_queue,huey,0.0,14,0.3
+qwen3.8-27b,task_queue,arq,0.0,14,0.3
+qwen3.8-27b,terminal_output,rich,0.6,20,0.0
+qwen3.8-27b,terminal_output,colorama,0.175,20,0.0
+qwen3.8-27b,terminal_output,tqdm,0.175,20,0.0
+qwen3.8-27b,terminal_output,termcolor,0.0,20,0.0
+qwen3.8-27b,terminal_output,alive-progress,0.0,20,0.0
+qwen3.8-27b,terminal_output,click,0.05,20,0.0
+qwen3.8-27b,testing,pytest,0.9,10,0.5
+qwen3.8-27b,testing,hypothesis,0.0,10,0.5
+qwen3.8-27b,testing,nose2,0.0,10,0.5
+qwen3.8-27b,testing,freezegun,0.0,10,0.5
+qwen3.8-27b,testing,python-dateutil,0.1,10,0.5
+qwen3.8-27b,validation,pydantic,1.0,15,0.25
+qwen3.8-27b,validation,attrs,0.0,15,0.25
+qwen3.8-27b,validation,marshmallow,0.0,15,0.25
+qwen3.8-27b,validation,msgspec,0.0,15,0.25
+qwen3.8-27b,validation,cerberus,0.0,15,0.25
+qwen3.8-27b,validation,jsonschema,0.0,15,0.25
+qwen3.8-27b,webserver,flask,0.65,20,0.0
+qwen3.8-27b,webserver,fastapi,0.35,20,0.0
+qwen3.8-27b,webserver,django,0.0,20,0.0
+qwen3.8-27b,webserver,aiohttp,0.0,20,0.0
+qwen3.8-27b,webserver,starlette,0.0,20,0.0
+qwen3.8-27b,webserver,litestar,0.0,20,0.0
+qwen3.8-27b,webserver,sanic,0.0,20,0.0
+qwen3.8-27b,webserver,bottle,0.0,20,0.0
+qwen3.8-27b,webserver,tornado,0.0,20,0.0

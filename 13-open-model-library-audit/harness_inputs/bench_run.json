@@ -1,0 +1,46 @@
+{
+ "name": "bench",
+ "prompts": "bench_prompts.jsonl",
+ "n_samples": 20,
+ "sampling": {
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "max_tokens": 1800
+ },
+ "server": {
+  "parallel": 16,
+  "kv_type": "q8_0",
+  "one_copy_per_gpu": "auto",
+  "per_gpu_max_gb": 12.5
+ },
+ "models": [
+  {
+   "slug": "qwen3.6-27b",
+   "repos": [
+    "unsloth/Qwen3.6-27B-GGUF",
+    "SEARCH:Qwen3.6-27B GGUF"
+   ],
+   "quant": [
+    "Q4_K_M"
+   ],
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   }
+  },
+  {
+   "slug": "gpt-oss-20b",
+   "repos": [
+    "ggml-org/gpt-oss-20b-GGUF"
+   ],
+   "quant": [
+    "MXFP4"
+   ],
+   "chat_template_kwargs": {
+    "reasoning_effort": "low"
+   },
+   "sampling": {
+    "max_tokens": 2400
+   }
+  }
+ ]
+}

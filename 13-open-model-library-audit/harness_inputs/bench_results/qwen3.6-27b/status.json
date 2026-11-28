@@ -1,0 +1,40 @@
+{
+ "t0": 1795210150.3619404,
+ "slug": "qwen3.6-27b",
+ "phase": "done",
+ "binary": "prebuilt: /kaggle/input/notebooks/sabuhiabbasov04/llamacpp-t4-build/llamacpp-bin.tar.gz",
+ "binary_ready_s": 1.1789073944091797,
+ "resolve_tried": [
+  [
+   "unsloth/Qwen3.6-27B-GGUF",
+   29
+  ]
+ ],
+ "repo": "unsloth/Qwen3.6-27B-GGUF",
+ "file": "Qwen3.6-27B-Q4_K_M.gguf",
+ "size_gb": 16.82,
+ "download_s": 109.97002124786377,
+ "server_attempts": [
+  {
+   "gpus": [
+    "0,1"
+   ],
+   "parallel": 16,
+   "ok": true
+  }
+ ],
+ "layout": [
+  {
+   "port": 8080,
+   "parallel": 16
+  }
+ ],
+ "done": 60,
+ "total": 60,
+ "gen_s": 870.4796280860901,
+ "tokens": 41088,
+ "tok_per_s": 47.20156414267792,
+ "errors": 0,
+ "error_examples": [],
+ "total_s": 1062.6318366527557
+}

@@ -1,0 +1,113 @@
+{
+ "t0": 1795121118.7292745,
+ "models": {
+  "qwen3.6-27b": {
+   "vintage": "2026-04",
+   "attempts": [
+    {
+     "parallel": 8,
+     "ctx": 17600,
+     "server_ok": true,
+     "done": 280,
+     "elapsed_s": 8772.999788045883,
+     "errors": 0,
+     "error_examples": [],
+     "gen_s": 8773.012246847153,
+     "timings_tail": "1 | n_gen =    911, tg =   5.33 t/s, tg_3s =  12.81 t/s\n147.24.513.494 I slot print_timing: id  6 | task 28781 | prompt eval time =     575.79 ms /     4 tokens (  143.95 ms per token,     6.95 tokens per second)\n147.24.513.506 I slot print_timing: id  6 | task 28781 |        eval time =  172965.24 ms /   941 tokens (  184.01 ms per token,     5.43 tokens per second)\n147.24.513.507 I slot print_timing: id  6 | task 28781 |       total time =  173541.03 ms /   945 tokens\n147.24.513.509 I slot print_timing: id  6 | task 28781 |    graphs reused =      28134\n147.24.513.509 I slot print_timing: id  6 | task 28781 |   graph reallocs =          0    /     0        (same size) / (changed size)\n147.24.513.539 I slot      release: id  6 | task 28781 | stop processing: n_tokens = 998, truncated = 0\n"
+    }
+   ],
+   "resolve_tried": [
+    [
+     "unsloth/Qwen3.6-27B-GGUF",
+     29
+    ]
+   ],
+   "repo": "unsloth/Qwen3.6-27B-GGUF",
+   "file": "Qwen3.6-27B-Q4_K_M.gguf",
+   "download_s": 82.8803162574768
+  },
+  "gemma-4-31b-it": {
+   "vintage": "2026-04",
+   "attempts": [
+    {
+     "parallel": 8,
+     "ctx": 17600,
+     "server_ok": true,
+     "done": 280,
+     "elapsed_s": 15843.59631228447,
+     "errors": 0,
+     "error_examples": [],
+     "gen_s": 15843.59755897522,
+     "timings_tail": " | n_gen =   1264, tg =   4.29 t/s, tg_3s =  10.53 t/s\n265.07.298.803 I slot print_timing: id  3 | task 41552 | prompt eval time =     876.58 ms /     5 tokens (  175.32 ms per token,     5.70 tokens per second)\n265.07.298.815 I slot print_timing: id  3 | task 41552 |        eval time =  296121.98 ms /  1285 tokens (  230.62 ms per token,     4.34 tokens per second)\n265.07.298.816 I slot print_timing: id  3 | task 41552 |       total time =  296998.55 ms /  1290 tokens\n265.07.298.817 I slot print_timing: id  3 | task 41552 |    graphs reused =      41276\n265.07.298.818 I slot print_timing: id  3 | task 41552 |   graph reallocs =          0    /     0        (same size) / (changed size)\n265.07.298.849 I slot      release: id  3 | task 41552 | stop processing: n_tokens = 1349, truncated = 0\n"
+    }
+   ],
+   "resolve_tried": [
+    [
+     "unsloth/gemma-4-31B-it-GGUF",
+     35
+    ]
+   ],
+   "repo": "unsloth/gemma-4-31B-it-GGUF",
+   "file": "gemma-4-31B-it-Q4_K_M.gguf",
+   "download_s": 126.12512969970703
+  },
+  "qwen3.8-27b": {
+   "vintage": "2026-08",
+   "attempts": [
+    {
+     "parallel": 8,
+     "ctx": 17600,
+     "server_ok": true,
+     "done": 280,
+     "elapsed_s": 9927.165308713913,
+     "errors": 0,
+     "error_examples": [],
+     "gen_s": 9927.170840501785,
+     "timings_tail": " | n_gen =   1280, tg =   5.34 t/s, tg_3s =  13.32 t/s\n166.34.893.353 I slot print_timing: id  0 | task 36782 | prompt eval time =     454.38 ms /     4 tokens (  113.59 ms per token,     8.80 tokens per second)\n166.34.893.386 I slot print_timing: id  0 | task 36782 |        eval time =  242271.32 ms /  1314 tokens (  184.52 ms per token,     5.42 tokens per second)\n166.34.893.388 I slot print_timing: id  0 | task 36782 |       total time =  242725.70 ms /  1318 tokens\n166.34.893.390 I slot print_timing: id  0 | task 36782 |    graphs reused =      36242\n166.34.893.392 I slot print_timing: id  0 | task 36782 |   graph reallocs =          0    /     0        (same size) / (changed size)\n166.34.893.434 I slot      release: id  0 | task 36782 | stop processing: n_tokens = 1371, truncated = 0\n"
+    }
+   ],
+   "resolve_tried": [
+    [
+     "unsloth/Qwen3.8-27B-GGUF",
+     34
+    ]
+   ],
+   "repo": "unsloth/Qwen3.8-27B-GGUF",
+   "file": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+   "download_s": 241.14909863471985
+  },
+  "gpt-oss-20b": {
+   "vintage": "2025-08",
+   "attempts": [
+    {
+     "parallel": 8,
+     "ctx": 22400,
+     "server_ok": true,
+     "done": 280,
+     "elapsed_s": 2112.2584998607635,
+     "errors": 0,
+     "error_examples": [],
+     "gen_s": 2112.2597620487213,
+     "timings_tail": " 34964 | n_gen =   1440, tg =  28.02 t/s, tg_3s =  65.12 t/s\n35.19.371.886 I slot print_timing: id  3 | task 34964 | prompt eval time =     139.18 ms /     5 tokens (   27.84 ms per token,    35.93 tokens per second)\n35.19.371.897 I slot print_timing: id  3 | task 34964 |        eval time =   51456.47 ms /  1446 tokens (   35.61 ms per token,    28.08 tokens per second)\n35.19.371.898 I slot print_timing: id  3 | task 34964 |       total time =   51595.64 ms /  1451 tokens\n35.19.371.899 I slot print_timing: id  3 | task 34964 |    graphs reused =      34556\n35.19.371.900 I slot print_timing: id  3 | task 34964 |   graph reallocs =          0    /     0        (same size) / (changed size)\n35.19.371.966 I slot      release: id  3 | task 34964 | stop processing: n_tokens = 1558, truncated = 0\n"
+    }
+   ],
+   "resolve_tried": [
+    [
+     "ggml-org/gpt-oss-20b-GGUF",
+     7
+    ]
+   ],
+   "repo": "ggml-org/gpt-oss-20b-GGUF",
+   "file": "gpt-oss-20b-MXFP4.gguf",
+   "download_s": 55.50875973701477
+  }
+ },
+ "libcuda_found": [
+  "/usr/local/nvidia/lib64/libcuda.so",
+  "/usr/local/nvidia/lib64/libcuda.so.1",
+  "/usr/local/nvidia/lib64/libcuda.so.580.178.04"
+ ],
+ "build_rc": 0,
+ "build_s": 2077.5965745449066,
+ "total_s": 39481.778418302536
+}

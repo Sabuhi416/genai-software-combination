@@ -1,0 +1,59 @@
+[{"stream_name":"stderr","time":1.240126251,"data":"Cloning into 'llama.cpp'...\n"}
+,{"stream_name":"stderr","time":2084.922601252,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":39482.96695526,"data":"{\n"}
+,{"stream_name":"stdout","time":39482.970017126,"data":" \"qwen3.6-27b\": {\n"}
+,{"stream_name":"stdout","time":39482.97003161,"data":"  \"vintage\": \"2026-04\",\n"}
+,{"stream_name":"stdout","time":39482.970037203,"data":"  \"resolve_tried\": [\n"}
+,{"stream_name":"stdout","time":39482.97004375,"data":"   [\n"}
+,{"stream_name":"stdout","time":39482.970051633,"data":"    \"unsloth/Qwen3.6-27B-GGUF\",\n"}
+,{"stream_name":"stdout","time":39482.970054755,"data":"    29\n"}
+,{"stream_name":"stdout","time":39482.970057721,"data":"   ]\n"}
+,{"stream_name":"stdout","time":39482.970060553,"data":"  ],\n"}
+,{"stream_name":"stdout","time":39482.970063485,"data":"  \"repo\": \"unsloth/Qwen3.6-27B-GGUF\",\n"}
+,{"stream_name":"stdout","time":39482.970066559,"data":"  \"file\": \"Qwen3.6-27B-Q4_K_M.gguf\",\n"}
+,{"stream_name":"stdout","time":39482.970069535,"data":"  \"download_s\": 82.8803162574768\n"}
+,{"stream_name":"stdout","time":39482.970072525,"data":" },\n"}
+,{"stream_name":"stdout","time":39482.970075879,"data":" \"gemma-4-31b-it\": {\n"}
+,{"stream_name":"stdout","time":39482.970078796,"data":"  \"vintage\": \"2026-04\",\n"}
+,{"stream_name":"stdout","time":39482.970081728,"data":"  \"resolve_tried\": [\n"}
+,{"stream_name":"stdout","time":39482.970084605,"data":"   [\n"}
+,{"stream_name":"stdout","time":39482.970087516,"data":"    \"unsloth/gemma-4-31B-it-GGUF\",\n"}
+,{"stream_name":"stdout","time":39482.970090476,"data":"    35\n"}
+,{"stream_name":"stdout","time":39482.97009332,"data":"   ]\n"}
+,{"stream_name":"stdout","time":39482.970096126,"data":"  ],\n"}
+,{"stream_name":"stdout","time":39482.970099018,"data":"  \"repo\": \"unsloth/gemma-4-31B-it-GGUF\",\n"}
+,{"stream_name":"stdout","time":39482.970102062,"data":"  \"file\": \"gemma-4-31B-it-Q4_K_M.gguf\",\n"}
+,{"stream_name":"stdout","time":39482.970105013,"data":"  \"download_s\": 126.12512969970703\n"}
+,{"stream_name":"stdout","time":39482.970107973,"data":" },\n"}
+,{"stream_name":"stdout","time":39482.970112008,"data":" \"qwen3.8-27b\": {\n"}
+,{"stream_name":"stdout","time":39482.970128889,"data":"  \"vintage\": \"2026-08\",\n"}
+,{"stream_name":"stdout","time":39482.970134016,"data":"  \"resolve_tried\": [\n"}
+,{"stream_name":"stdout","time":39482.970139002,"data":"   [\n"}
+,{"stream_name":"stdout","time":39482.97014393,"data":"    \"unsloth/Qwen3.8-27B-GGUF\",\n"}
+,{"stream_name":"stdout","time":39482.970148947,"data":"    34\n"}
+,{"stream_name":"stdout","time":39482.97015318,"data":"   ]\n"}
+,{"stream_name":"stdout","time":39482.970157395,"data":"  ],\n"}
+,{"stream_name":"stdout","time":39482.970161558,"data":"  \"repo\": \"unsloth/Qwen3.8-27B-GGUF\",\n"}
+,{"stream_name":"stdout","time":39482.970165934,"data":"  \"file\": \"Qwen3.8-27B-UD-Q4_K_M.gguf\",\n"}
+,{"stream_name":"stdout","time":39482.970170416,"data":"  \"download_s\": 241.14909863471985\n"}
+,{"stream_name":"stdout","time":39482.970174828,"data":" },\n"}
+,{"stream_name":"stdout","time":39482.970179092,"data":" \"gpt-oss-20b\": {\n"}
+,{"stream_name":"stdout","time":39482.970183366,"data":"  \"vintage\": \"2025-08\",\n"}
+,{"stream_name":"stdout","time":39482.970187759,"data":"  \"resolve_tried\": [\n"}
+,{"stream_name":"stdout","time":39482.970192013,"data":"   [\n"}
+,{"stream_name":"stdout","time":39482.970196191,"data":"    \"ggml-org/gpt-oss-20b-GGUF\",\n"}
+,{"stream_name":"stdout","time":39482.970213471,"data":"    7\n"}
+,{"stream_name":"stdout","time":39482.97021621,"data":"   ]\n"}
+,{"stream_name":"stdout","time":39482.970218456,"data":"  ],\n"}
+,{"stream_name":"stdout","time":39482.97022068,"data":"  \"repo\": \"ggml-org/gpt-oss-20b-GGUF\",\n"}
+,{"stream_name":"stdout","time":39482.970223128,"data":"  \"file\": \"gpt-oss-20b-MXFP4.gguf\",\n"}
+,{"stream_name":"stdout","time":39482.970225571,"data":"  \"download_s\": 55.50875973701477\n"}
+,{"stream_name":"stdout","time":39482.970227947,"data":" }\n"}
+,{"stream_name":"stdout","time":39482.970230164,"data":"}\n"}
+,{"stream_name":"stderr","time":39486.239334112,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":39486.239371229,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":39486.597835646,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":39486.597857575,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":39488.962391681,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":39490.516312878,"data":"[NbConvertApp] Writing 328749 bytes to __results__.html\n"}
+]

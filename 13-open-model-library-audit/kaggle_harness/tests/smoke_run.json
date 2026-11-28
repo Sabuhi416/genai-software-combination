@@ -1,0 +1,49 @@
+{
+ "name": "smoketest",
+ "prompts": "smoke_prompts.jsonl",
+ "n_samples": 2,
+ "sampling": {
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "max_tokens": 200
+ },
+ "server": {
+  "parallel": 8
+ },
+ "models": [
+  {
+   "slug": "a-search-two-gpus",
+   "repos": [
+    "SEARCH:Qwen3-0.6B GGUF"
+   ],
+   "quant": [
+    "Q4_K_M",
+    "Q8_0"
+   ],
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   }
+  },
+  {
+   "slug": "b-slot-halving",
+   "repos": [
+    "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+    "SEARCH:Qwen3-4B-Instruct-2507 GGUF"
+   ],
+   "quant": [
+    "Q4_K_M"
+   ],
+   "server": {
+    "parallel": 1024,
+    "prompt_tokens": 8000,
+    "one_copy_per_gpu": false
+   }
+  },
+  {
+   "slug": "c-missing-repo",
+   "repos": [
+    "no-such-org-xyz123/no-such-model-GGUF"
+   ]
+  }
+ ]
+}

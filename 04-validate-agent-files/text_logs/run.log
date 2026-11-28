@@ -1,0 +1,42 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Installed 35 packages in 132ms
+checked 200/4000
+checked 400/4000
+checked 600/4000
+checked 800/4000
+checked 1000/4000
+checked 1200/4000
+checked 1400/4000
+checked 1600/4000
+checked 1800/4000
+checked 2000/4000
+checked 2200/4000
+checked 2400/4000
+checked 2600/4000
+checked 2800/4000
+checked 3000/4000
+checked 3200/4000
+checked 3400/4000
+checked 3600/4000
+checked 3800/4000
+checked 4000/4000
+     period                       measure  ...     ci_lo     ci_hi
+0  post2025                         score  ...  0.500461  0.556753
+1  post2025                  score_per100  ...  0.438613  0.494362
+2  post2025                   score_top30  ...  0.485191  0.543559
+3  post2025  log_len (README length only)  ...       NaN       NaN
+4   pre2022                         score  ...  0.409254  0.647425
+5   pre2022                  score_per100  ...  0.341634  0.530124
+6   pre2022                   score_top30  ...  0.420472  0.635696
+7   pre2022  log_len (README length only)  ...       NaN       NaN
+
+[8 rows x 7 columns]
+               term      coef        se         p
+0      score_per100  0.017351  0.051873  0.738007
+1           log_len  0.203415  0.055566  0.000251
+2  ai_topic[T.True]  0.421529  0.113999  0.000218
+     period  CLAUDE.md  ...  .windsurfrules  .github/copilot-instructions.md
+0  post2025     0.1186  ...          0.0017                           0.0147
+1   pre2022     0.0194  ...          0.0000                           0.0028
+
+[2 rows x 7 columns]

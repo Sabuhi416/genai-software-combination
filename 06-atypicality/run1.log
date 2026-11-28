@@ -1,0 +1,49 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+packages per year 3271
+2018 3271 pairs 33620
+2019 3271 pairs 32807
+2020 3271 pairs 39448
+2021 3271 pairs 36301
+2022 3271 pairs 35439
+2023 3271 pairs 41764
+2024 3271 pairs 50582
+2025 3271 pairs 44769
+2026 3271 pairs 30430
+                 variant  year     n  atypical_share  highconv_share  z_med_median  mean_nd  atypical_share_nd_adj
+0                    all  2018  3271          0.1602          0.4870        3.9091   4.3534                 0.1727
+1                    all  2019  3271          0.1672          0.5035        4.1542   4.5717                 0.1766
+2                    all  2020  3271          0.1733          0.4934        4.0344   4.8453                 0.1762
+3                    all  2021  3271          0.1532          0.5161        4.3589   4.7166                 0.1588
+4                    all  2022  3271          0.1672          0.5008        4.1664   4.6824                 0.1704
+5                    all  2023  3271          0.2051          0.4726        3.6951   5.1954                 0.1975
+6                    all  2024  3271          0.2528          0.4253        3.1558   5.5136                 0.2397
+7                    all  2025  3271          0.3008          0.4005        3.0000   5.6130                 0.2736
+8                    all  2026  3271          0.2791          0.4301        3.2724   4.9138                 0.2755
+9         owner_balanced  2018  2739          0.1807          0.4538        3.5382   4.3286                 0.1916
+10        owner_balanced  2019  2887          0.1794          0.4835        3.9053   4.6876                 0.1851
+11        owner_balanced  2020  2960          0.1855          0.4716        3.7216   4.8605                 0.1862
+12        owner_balanced  2021  2927          0.1674          0.4968        4.0415   4.8514                 0.1696
+13        owner_balanced  2022  2962          0.1772          0.4774        3.7914   4.7900                 0.1770
+14        owner_balanced  2023  2965          0.2189          0.4459        3.4749   5.2877                 0.2088
+15        owner_balanced  2024  3064          0.2617          0.4086        3.0171   5.5310                 0.2471
+16        owner_balanced  2025  2981          0.3046          0.3918        3.0000   5.6575                 0.2753
+17        owner_balanced  2026  3088          0.2801          0.4281        3.2660   4.9388                 0.2752
+18  no_ai_owner_balanced  2018  2718          0.1814          0.4562        3.5906   4.3694                 0.1921
+19  no_ai_owner_balanced  2019  2848          0.1777          0.4867        3.9389   4.6703                 0.1836
+20  no_ai_owner_balanced  2020  2898          0.1860          0.4707        3.7097   4.8309                 0.1876
+21  no_ai_owner_balanced  2021  2860          0.1647          0.5003        4.1093   4.7843                 0.1681
+22  no_ai_owner_balanced  2022  2876          0.1766          0.4771        3.7816   4.7576                 0.1773
+23  no_ai_owner_balanced  2023  2696          0.2047          0.4614        3.6231   5.0538                 0.2002
+24  no_ai_owner_balanced  2024  2653          0.2424          0.4259        3.2118   5.1021                 0.2369
+25  no_ai_owner_balanced  2025  2257          0.2712          0.4377        3.3819   5.2583                 0.2538
+26  no_ai_owner_balanced  2026  1953          0.2258          0.4880        3.9849   4.5837                 0.2304
+                variant                outcome  pre_slope  gap_2023  gap_2026  pre_resid_sd
+0                   all  atypical_share_nd_adj    -0.0022    0.0333    0.1180        0.0073
+1                   all         highconv_share     0.0040   -0.0395   -0.0940        0.0104
+2                   all           z_med_median     0.0719   -0.6453   -1.2837        0.1418
+3  no_ai_owner_balanced  atypical_share_nd_adj    -0.0045    0.0319    0.0757        0.0070
+4  no_ai_owner_balanced         highconv_share     0.0055   -0.0334   -0.0234        0.0163
+5  no_ai_owner_balanced           z_med_median     0.0552   -0.3686   -0.1725        0.2109
+6        owner_balanced  atypical_share_nd_adj    -0.0045    0.0403    0.1200        0.0057
+7        owner_balanced         highconv_share     0.0060   -0.0489   -0.0847        0.0145
+8        owner_balanced           z_med_median     0.0643   -0.5175   -0.9191        0.1852

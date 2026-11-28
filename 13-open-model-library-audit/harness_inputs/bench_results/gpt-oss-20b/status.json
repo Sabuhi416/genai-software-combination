@@ -1,0 +1,45 @@
+{
+ "t0": 1795210152.6875243,
+ "slug": "gpt-oss-20b",
+ "phase": "done",
+ "binary": "prebuilt: /kaggle/input/notebooks/sabuhiabbasov04/llamacpp-t4-build/llamacpp-bin.tar.gz",
+ "binary_ready_s": 1.0708808898925781,
+ "resolve_tried": [
+  [
+   "ggml-org/gpt-oss-20b-GGUF",
+   7
+  ]
+ ],
+ "repo": "ggml-org/gpt-oss-20b-GGUF",
+ "file": "gpt-oss-20b-MXFP4.gguf",
+ "size_gb": 12.11,
+ "download_s": 44.08118748664856,
+ "server_attempts": [
+  {
+   "gpus": [
+    "0",
+    "1"
+   ],
+   "parallel": 16,
+   "ok": true
+  }
+ ],
+ "layout": [
+  {
+   "port": 8080,
+   "parallel": 16
+  },
+  {
+   "port": 8081,
+   "parallel": 16
+  }
+ ],
+ "done": 60,
+ "total": 60,
+ "gen_s": 350.56106305122375,
+ "tokens": 62998,
+ "tok_per_s": 179.70620995861933,
+ "errors": 0,
+ "error_examples": [],
+ "total_s": 431.534832239151
+}

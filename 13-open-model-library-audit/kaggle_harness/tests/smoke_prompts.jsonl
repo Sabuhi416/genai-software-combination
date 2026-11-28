@@ -1,0 +1,3 @@
+{"id": "plain", "n": 3, "messages": [{"role": "user", "content": "Reply with exactly one word: pong"}]}
+{"id": "tricky", "tag": "extra-field-kept", "messages": [{"role": "system", "content": "You answer in one short sentence."}, {"role": "user", "content": "Repeat this text inside quotes: ''' a \\ b \" c Здравствуйте 你好 ✓"}]}
+{"id": "multiturn", "messages": [{"role": "user", "content": "My favourite colour is teal. Remember it."}, {"role": "assistant", "content": "Noted: teal."}, {"role": "user", "content": "What is my favourite colour? One word."}]}

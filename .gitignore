@@ -1,0 +1,6 @@
+shared_data/
+__pycache__/
+*.pyc
+kaggle.json
+.env
+07-llm-preference-dose-response/llm-code-bias/

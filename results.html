@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyPI Recombination Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~760px) with charts allowed to run to 960px; findings as numbered sections because they are the report's order. */
+:root{
+  --bg:#f5f6f3; --surface:#ffffff; --fg:#1d2422; --muted:#5d6864; --rule:#d9ded9;
+  --a:#2c5f8d;      /* primary series: PyPI */
+  --b:#b26a1e;      /* comparison series */
+  --c:#5f7d4e;      /* third series */
+  --fc:#8e9893;     /* forecast / reference */
+  --band:#e9d9c3;   /* break window */
+  --good:#2f7a4f; --bad:#a43c32; --warn:#9a6b12; --null:#5d6864;
+  --good-bg:#e3f0e7; --bad-bg:#f6e3e0; --warn-bg:#f5ecd6; --null-bg:#e8ebe9;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1b2120; --fg:#e4e9e6; --muted:#9aa6a1; --rule:#2e3633;
+  --a:#7fb0de; --b:#e0a25c; --c:#9cc283; --fc:#7c8783; --band:#3b3226;
+  --good:#7cc79a; --bad:#ec8f84; --warn:#e2bd6b; --null:#9aa6a1;
+  --good-bg:#1f3328; --bad-bg:#3a2321; --warn-bg:#352d1b; --null-bg:#262d2b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1b2120; --fg:#e4e9e6; --muted:#9aa6a1; --rule:#2e3633;
+  --a:#7fb0de; --b:#e0a25c; --c:#9cc283; --fc:#7c8783; --band:#3b3226;
+  --good:#7cc79a; --bad:#ec8f84; --warn:#e2bd6b; --null:#9aa6a1;
+  --good-bg:#1f3328; --bad-bg:#3a2321; --warn-bg:#352d1b; --null-bg:#262d2b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15.5px/1.6 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+.prose{max-width:720px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,5vw,2.9rem);letter-spacing:-.01em}
+h2{font-size:1.65rem}
+h3{font-size:1.1rem;font-family:var(--sans);font-weight:600}
+p{margin:0}
+.eyebrow{font:500 .74rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.1rem;color:var(--fg)}
+.muted{color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.stack-lg{display:flex;flex-direction:column;gap:24px}
+header .stack{gap:16px}
+code,.mono{font-family:var(--mono);font-size:.86em}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+section{display:flex;flex-direction:column;gap:22px;border-top:1px solid var(--rule);padding-top:36px}
+.secnum{font:500 .8rem/1 var(--mono);color:var(--a)}
+.figure{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:18px 18px 12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.figure figcaption{font-size:.84rem;color:var(--muted)}
+.fig-title{font-weight:600;font-size:.95rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--muted);font:11px var(--mono)}
+svg .ax{stroke:var(--rule);stroke-width:1}
+svg .grid{stroke:var(--rule);stroke-width:1;stroke-dasharray:2 3}
+svg .band{fill:var(--band)}
+.s-a{stroke:var(--a)} .s-b{stroke:var(--b)} .s-c{stroke:var(--c)} .s-fc{stroke:var(--fc)}
+.f-a{fill:var(--a)} .f-b{fill:var(--b)} .f-c{fill:var(--c)} .f-fc{fill:var(--fc)} .f-bad{fill:var(--bad)} .f-good{fill:var(--good)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:16px;height:3px;border-radius:2px;display:inline-block}
+.sw.dash{background:repeating-linear-gradient(90deg,var(--fc) 0 4px,transparent 4px 7px)!important}
+.tbl-wrap{overflow-x:auto;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:.84rem}
+.chip{display:inline-block;font:500 .72rem/1 var(--mono);padding:5px 8px;border-radius:999px;white-space:nowrap;letter-spacing:.02em}
+.chip.good{color:var(--good);background:var(--good-bg)}
+.chip.bad{color:var(--bad);background:var(--bad-bg)}
+.chip.warn{color:var(--warn);background:var(--warn-bg)}
+.chip.null{color:var(--null);background:var(--null-bg)}
+.keyline{border-left:3px solid var(--a);padding:4px 0 4px 14px;font-size:1.02rem}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.words ol{margin:6px 0 0;padding-left:22px;font-family:var(--mono);font-size:.82rem;columns:2;column-gap:18px}
+.words ol li{break-inside:avoid}
+ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+footer{font-size:.84rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:24px}
+@media (max-width:560px){.words{grid-template-columns:1fr} .words ol{columns:1} th,td{padding:6px 6px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="stack">
+  <p class="eyebrow">Experiments run 2026-11-05 and 2026-11-19/20 · 13 experiments</p>
+  <h1>Generative AI and how people recombine software</h1>
+  <p class="lede prose">Every new software package is built by combining existing ones, the way a paper combines datasets. I measured how those combinations changed on PyPI (362,007 projects, a 40% random sample) and npm (179,254 packages) from 2018 to October 2026, and whether packages written with LLM help differ.</p>
+  <p class="muted prose">Sources such as WildChat, arXiv, OpenAlex, Stack Exchange and Wikimedia were not accessible from the compute environment, so the question is studied with package registries. All charts below are drawn from the CSV outputs in this repository.</p>
+</header>
+
+<section aria-labelledby="h-verdicts">
+  <div class="stack"><p class="secnum">Summary</p><h2 id="h-verdicts">Pre-registered hypotheses and what happened</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Hypothesis</th><th>Result</th><th>Main evidence</th></tr></thead>
+    <tbody>
+      <tr><td>H2. Dependency choice becomes more concentrated</td><td><span class="chip good">Supported</span></td><td>Hill-2 diversity in 2026 is 31% below its 2019-2024 average; break dated 2024-08 to 2025-03</td></tr>
+      <tr><td>H4. LLM-marked packages: new to the owner, not new to the world</td><td><span class="chip good">Supported</span></td><td>&minus;7.8 pp chance of a never-seen dependency pair (2023-25); placebo 2019-21 is null</td></tr>
+      <tr><td>H3. Atypical combinations fall</td><td><span class="chip bad">Opposite</span></td><td>Atypicality rises, but the rise comes from one fast-spreading library stack (index artifact)</td></tr>
+      <tr><td>H1. README vocabulary detects LLM writing</td><td><span class="chip warn">Partly</span></td><td>Population signal is clear; document-level AUC 0.53 (failed), repaired to 0.66</td></tr>
+      <tr><td>H8. Current open-weight models choose libraries like the 2025-26 field, not 2019-21</td><td><span class="chip warn">Mixed</span></td><td>1 of 6 models passes (Gemma 4, 11/14 niches, p = 0.029), none after Holm correction; all six far more concentrated than the field</td></tr>
+      <tr><td>H7. Libraries LLMs over-use gain field share</td><td><span class="chip null">Null</span></td><td>Coefficient 0.05, p = 0.68 across 49 libraries</td></tr>
+      <tr><td>H6. Knowledge-cutoff lock-in (older dependencies)</td><td><span class="chip null">Null</span></td><td>Same gap appears in the 2019-2021 placebo</td></tr>
+      <tr><td>H5. Productivity effect of adoption</td><td><span class="chip null">Not run</span></td><td>No adoption date that is independent of releases</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="h1s">
+  <div class="stack prose"><p class="secnum">Finding 1</p><h2 id="h1s">Library choice became much more concentrated, starting in late 2024</h2>
+  <p>For each month I pooled the dependencies listed by newly created packages and measured how evenly they spread across libraries. Hill-2 is the effective number of equally used libraries (higher means more diverse). Every month is resampled to 1,500 dependency mentions, so the growing number of packages cannot change the measure by itself. AI-related packages are excluded, and each owner counts at most once per month.</p></div>
+  <div class="figure">
+    <p class="fig-title">Effective number of libraries in use (Hill-2), new PyPI packages by month</p>
+    <div class="legend"><span><i class="sw" style="background:var(--a)"></i>Observed</span><span><i class="sw dash"></i>2018-2022 trend, extended</span><span><i class="sw" style="background:var(--band);height:10px"></i>Estimated break window</span></div>
+    <div id="c-h2"></div>
+    <figcaption>The ChatGPT release (Nov 2022, vertical line) shows no change. A data-driven break search places the break between Aug 2024 and Mar 2025 in every series (sup-F 48 to 215; the 5% critical value is about 12). Source: <code>05-concentration/data/monthly_diversity.csv</code>, <code>break_dates.csv</code>.</figcaption>
+  </div>
+  <div class="grid2">
+    <div class="figure">
+      <p class="fig-title">Share of dependency mentions going to the 20 most used libraries</p>
+      <div class="legend"><span><i class="sw" style="background:var(--b)"></i>Observed</span><span><i class="sw dash"></i>2018-2022 trend</span></div>
+      <div id="c-t20"></div>
+      <figcaption>Yearly means: 0.33 to 0.35 in 2019-2024, 0.38 in 2025, 0.45 in 2026.</figcaption>
+    </div>
+    <div class="figure">
+      <p class="fig-title">Biggest changes in use, 2019-21 vs 2025-26</p>
+      <div id="c-movers"></div>
+      <figcaption>Percentage points of new packages listing the library. The gainers form one stack: pydantic, httpx, rich, typer, fastapi.</figcaption>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="figure">
+      <p class="fig-title">Experienced owners concentrate too</p>
+      <div class="legend"><span><i class="sw" style="background:var(--a)"></i>Owners active before 2022</span><span><i class="sw" style="background:var(--b)"></i>First-time owners</span></div>
+      <div id="c-groups"></div>
+      <figcaption>Hill-2 by creator group. 2024 to 2026: incumbents &minus;16%, newcomers &minus;29%. Newcomers amplify the drop but do not explain it. Source: <code>12-incumbents-vs-newcomers</code>.</figcaption>
+    </div>
+    <div class="figure">
+      <p class="fig-title">npm replication: Hill-2 by year</p>
+      <div class="legend"><span><i class="sw" style="background:var(--c)"></i>All packages, one per owner-month</span><span><i class="sw dash"></i>Without AI-related packages</span></div>
+      <div id="c-npm"></div>
+      <figcaption>npm diversity rose until 2023, then fell to 164 in 2026, about half its 2018 level. Without AI-related packages the fall is smaller (to 304, the 2018 level). On npm, AI packages carry more of the effect than on PyPI. Source: <code>09-npm-replication</code>.</figcaption>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h2s">
+  <div class="stack prose"><p class="secnum">Finding 2</p><h2 id="h2s">Packages with LLM-style READMEs are new to their owner, not new to the world</h2>
+  <p>A README counts as LLM-marked when its density of post-ChatGPT excess words is above what 95% of pre-ChatGPT READMEs reach. The chart shows the regression coefficient on that marker, with 95% confidence intervals, for two outcomes. Controls: README length, AI topic, number of dependencies, and month (or owner and month) fixed effects; errors clustered by owner.</p></div>
+  <div class="figure">
+    <p class="fig-title">Effect of an LLM-marked README, percentage points</p>
+    <div id="c-forest"></div>
+    <figcaption>Before 2022 no README could be LLM-written, so the placebo rows test whether the marker just picks out a type of developer. For global novelty the placebo is flat (+0.5 pp, p = 0.81). The within-owner effect holds in 2023-2025 but not with the 2025-26 detector. Sources: <code>08-individual-vs-collective/data/h4_regressions.csv</code>, <code>11-detector-drift-repair/data/h4_robustness_era_detector.csv</code>.</figcaption>
+  </div>
+  <p class="keyline prose">Same products, two levels: owners pick up libraries they had not used before, and the combinations they build are ones the ecosystem has already seen. This matches the lab finding of Doshi and Hauser (individual creativity up, collective diversity down), now in field data.</p>
+</section>
+
+<section aria-labelledby="h3s">
+  <div class="stack prose"><p class="secnum">Finding 3</p><h2 id="h3s">The standard novelty index reads the spread of one stack as novelty</h2>
+  <p>Measured with Uzzi-style z-scores against a degree-preserving null (20 Curveball randomizations, equal sample size per year), the share of packages with an atypical dependency pair rises after 2022. Split by whether a package uses the new stack, most of the rise disappears.</p></div>
+  <div class="grid2">
+    <div class="figure">
+      <p class="fig-title">Share of packages with an atypical dependency pair</p>
+      <div class="legend"><span><i class="sw" style="background:var(--fg)"></i>All packages</span><span><i class="sw" style="background:var(--b)"></i>Uses new stack</span><span><i class="sw" style="background:var(--a)"></i>Does not</span></div>
+      <div id="c-atyp"></div>
+      <figcaption>Packages without the new stack are back at 0.15 in 2026. Source: <code>06-atypicality/data/atypical_by_newstack.csv</code>.</figcaption>
+    </div>
+    <div class="figure">
+      <p class="fig-title">Share of packages using the new stack</p>
+      <div id="c-newshare"></div>
+      <figcaption>From 3% in 2019 to 49% in 2026. Its users mostly combine it with itself, so its pairs with other libraries fall below the null.</figcaption>
+    </div>
+  </div>
+  <p class="keyline prose">This matters for the lab's dataset-combination work: after 2023 a few LLM benchmarks became hubs quickly, which would raise measured atypicality in ML papers without any change in behaviour. A time-local or hub-stratified null avoids this.</p>
+</section>
+
+<section aria-labelledby="h4s">
+  <div class="stack prose"><p class="secnum">Finding 4</p><h2 id="h4s">LLM writing style changed between 2024 and 2026, so word-list detectors decay</h2>
+  <p>Using the excess-vocabulary method of Kobak et al. (2024), the share of READMEs containing words in excess of the pre-ChatGPT trend gives a lower bound on LLM-assisted writing. It rises to 26.5% in 2025 and then appears to fall. The fall comes from a change in the words themselves.</p></div>
+  <div class="grid2">
+    <div class="figure">
+      <p class="fig-title">Lower bound on READMEs with LLM vocabulary (2024 word list)</p>
+      <div id="c-lb"></div>
+      <figcaption>Excess over the length-reweighted 2020-2021 trend. Source: <code>03-excess-vocabulary/data/lower_bound.csv</code>.</figcaption>
+    </div>
+    <div class="figure">
+      <p class="fig-title">Detector validity against AI-agent config files in the linked repo</p>
+      <div id="c-auc"></div>
+      <figcaption>ROC AUC with 95% CI; 0.5 is chance, 0.65 was the pre-registered bar. 19% of 2025+ repos contain CLAUDE.md, AGENTS.md or similar. Sources: <code>04-validate-agent-files</code>, <code>11-detector-drift-repair</code>.</figcaption>
+    </div>
+  </div>
+  <div class="figure">
+    <p class="fig-title">Top excess words, selected separately for each year</p>
+    <div class="words">
+      <div><p class="eyebrow">2024</p><ol id="w24"></ol></div>
+      <div><p class="eyebrow">2026</p><ol id="w26"></ol></div>
+    </div>
+    <figcaption>Only 10 of the top 100 words overlap after length reweighting. 2026 words include AI product names, which are excluded from the detector. Source: <code>03-excess-vocabulary/data/style_drift_top40.csv</code>.</figcaption>
+  </div>
+</section>
+
+<section aria-labelledby="h5s">
+  <div class="stack prose"><p class="secnum">Finding 5</p><h2 id="h5s">LLM library preferences measured in a benchmark do not predict what people publish</h2>
+  <p>Twist et al. (ACL Findings 2026) asked 8 LLMs to start projects in 5 niches. In 4 of the 5, the library the models chose most often lost share among real new packages. Across 49 libraries, how much LLMs over-use a library on BigCodeBench does not predict its field growth (coefficient 0.05, p = 0.68).</p></div>
+  <div class="tbl-wrap figure">
+    <table>
+      <thead><tr><th>Niche</th><th>LLM default</th><th class="r">LLM choice rate</th><th class="r">Field share change, pp</th><th>Biggest field gainer</th></tr></thead>
+      <tbody id="t-niche"></tbody>
+    </table>
+    <figcaption>Within-niche share of new PyPI packages, 2021-22 vs 2024-26. Source: <code>07-llm-preference-dose-response/data/niche_test.csv</code>.</figcaption>
+  </div>
+</section>
+
+<section aria-labelledby="h8s">
+  <div class="stack prose"><p class="secnum">Finding 6</p><h2 id="h8s">Open-weight models pick one library per niche, and the larger 2025-26 models pick the field's new leaders</h2>
+  <p>Six open-weight models each started 280 Python projects: 14 tasks, 20 samples each, temperature 0.8, no library named in the prompt. Generated on Kaggle's free T4 GPUs at zero cost. Each model's within-niche library shares are compared with new PyPI packages from 2019-21 and from 2025-26, using Jensen-Shannon divergence (JSD, lower means more similar).</p>
+  <p>The pre-registered test was whether each model is closer to the 2025-26 field in more niches than chance. Only Gemma 4 passes, and none does after correcting for six tests. The ordering is consistent, though: the two small models sit at or near 2019-21, the 20-31B models closer to 2025-26. Every model is far more concentrated than the field: median Hill-2 within a niche is 1.0-1.3 (about one library per niche) against 2.15 for the 2025-26 field.</p></div>
+  <div class="tbl-wrap figure">
+    <table>
+      <thead><tr><th>Model</th><th>Released</th><th class="r">Niches closer to 2025-26</th><th class="r">JSD vs 2019-21</th><th class="r">JSD vs 2025-26</th><th class="r">p (one-sided)</th><th class="r">Hill-2 model</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">Qwen2.5 7B (baseline)</td><td>2024-09</td><td class="r">6 / 14</td><td class="r">0.295</td><td class="r">0.300</td><td class="r">0.79</td><td class="r">1.08</td></tr>
+        <tr><td class="mono">Granite 4.2 8B</td><td>2026-08</td><td class="r">7 / 13</td><td class="r">0.310</td><td class="r">0.300</td><td class="r">0.50</td><td class="r">1.05</td></tr>
+        <tr><td class="mono">Qwen3.6 27B</td><td>2026-04</td><td class="r">7 / 14</td><td class="r">0.320</td><td class="r">0.275</td><td class="r">0.61</td><td class="r">1.05</td></tr>
+        <tr><td class="mono">Qwen3.8 27B</td><td>2026-08</td><td class="r">9 / 14</td><td class="r">0.315</td><td class="r">0.244</td><td class="r">0.21</td><td class="r">1.31</td></tr>
+        <tr><td class="mono">gpt-oss-20b</td><td>2025-08</td><td class="r">10 / 14</td><td class="r">0.312</td><td class="r">0.254</td><td class="r">0.09</td><td class="r">1.19</td></tr>
+        <tr><td class="mono">Gemma 4 31B</td><td>2026-04</td><td class="r">11 / 14</td><td class="r">0.395</td><td class="r">0.274</td><td class="r" style="color:var(--good)">0.029</td><td class="r">1.00</td></tr>
+      </tbody>
+    </table>
+    <figcaption>Field 2025-26 median Hill-2: 2.15. Source: <code>13-open-model-library-audit/data/h8_results.csv</code>. Qwen2.5 and Granite ran fp16 under vLLM; the other four ran 4-bit under llama.cpp, so engine, precision and size are confounded.</figcaption>
+  </div>
+  <div class="tbl-wrap figure">
+    <table>
+      <thead><tr><th>Niche: library</th><th class="r">Field 2019-21</th><th class="r">Field 2025-26</th><th class="r">Qwen2.5 7B</th><th class="r">Granite 8B</th><th class="r">Qwen3.6</th><th class="r">Qwen3.8</th><th class="r">gpt-oss</th><th class="r">Gemma 4</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">web server: fastapi</td><td class="r">5%</td><td class="r">37%</td><td class="r">15%</td><td class="r">35%</td><td class="r">65%</td><td class="r">35%</td><td class="r">90%</td><td class="r">100%</td></tr>
+        <tr><td class="mono">terminal output: rich</td><td class="r">5%</td><td class="r">40%</td><td class="r">2%</td><td class="r">0%</td><td class="r">40%</td><td class="r">60%</td><td class="r">10%</td><td class="r">100%</td></tr>
+        <tr><td class="mono">CLI: typer</td><td class="r">9%</td><td class="r">47%</td><td class="r">0%</td><td class="r">0%</td><td class="r">0%</td><td class="r">25%</td><td class="r">0%</td><td class="r">35%</td></tr>
+        <tr><td class="mono">HTTP client: httpx</td><td class="r">3%</td><td class="r">33%</td><td class="r">0%</td><td class="r">0%</td><td class="r">0%</td><td class="r">0%</td><td class="r">2%</td><td class="r">0%</td></tr>
+        <tr><td class="mono">validation: pydantic</td><td class="r">41%</td><td class="r">88%</td><td class="r">82%</td><td class="r">97%</td><td class="r">100%</td><td class="r">100%</td><td class="r">95%</td><td class="r">100%</td></tr>
+      </tbody>
+    </table>
+    <figcaption>Within-niche share among answers (or field packages) that use any listed library in the niche. Gemma 4 goes past the field: the field's new majority choice becomes its only choice. No model uses httpx. Source: <code>13-open-model-library-audit/data/niche_share_table.csv</code>.</figcaption>
+  </div>
+</section>
+
+<section aria-labelledby="h6s">
+  <div class="stack prose"><p class="secnum">Limits</p><h2 id="h6s">What these results do not show</h2>
+  <ul class="plain">
+    <li>All results are associations with timing and a text proxy, not a design with a control group. Ordinary technology succession (pydantic v2, uv, the end of Python 2 code) could explain part of the new stack.</li>
+    <li>The README marker has moderate validity at best (AUC 0.66 to 0.70), so package-level effects are attenuated.</li>
+    <li>PyPI deletes spam and malware, more often for recent projects. The crawl check matched public counts within 6% (23,622 estimated new projects in March 2026 vs Answer.AI's "over 25,000").</li>
+    <li>Owner histories come from a 40% sample of packages, which adds noise to "new to owner".</li>
+    <li>The model audit covers six models, one prompt per task and no project context.</li>
+  </ul></div>
+</section>
+
+<section aria-labelledby="h7s">
+  <div class="stack prose"><p class="secnum">Next</p><h2 id="h7s">Experiments that would close the main gaps</h2>
+  <ul class="plain">
+    <li>Extend the model audit: same engine and precision for all models, a size ladder within one family, paraphrased prompts, and prompts inside a repository with an existing stack. Closed coding agents (Claude Code, Codex, Cursor) need about $20-40 of API spend.</li>
+    <li>Use AI co-author lines in public commit history as exact adoption dates, for a staggered event study of dependency choice and release productivity.</li>
+    <li>Recompute dataset-combination atypicality for ML papers with a hub-stratified null, once Hugging Face data are available.</li>
+  </ul></div>
+</section>
+
+<footer class="prose">Full write-up: <code>report.md</code>, with one report per experiment in its folder.</footer>
+</div>
+
+<script type="application/json" id="data">{"monthly": [{"m": "2018-10", "h2": 122.5, "h2fc": 93.1, "t20": 0.2951, "t20fc": 0.3413}, {"m": "2018-12", "h2": 97.0, "h2fc": 91.3, "t20": 0.3207, "t20fc": 0.3349}, {"m": "2019-01", "h2": 90.7, "h2fc": 82.9, "t20": 0.3334, "t20fc": 0.356}, {"m": "2019-02", "h2": 76.6, "h2fc": 83.2, "t20": 0.3611, "t20fc": 0.3486}, {"m": "2019-03", "h2": 91.7, "h2fc": 94.5, "t20": 0.343, "t20fc": 0.3341}, {"m": "2019-04", "h2": 90.8, "h2fc": 91.8, "t20": 0.344, "t20fc": 0.3419}, {"m": "2019-05", "h2": 116.3, "h2fc": 90.7, "t20": 0.3115, "t20fc": 0.3453}, {"m": "2019-06", "h2": 78.5, "h2fc": 86.8, "t20": 0.3722, "t20fc": 0.3505}, {"m": "2019-07", "h2": 80.1, "h2fc": 89.2, "t20": 0.3541, "t20fc": 0.3445}, {"m": "2019-08", "h2": 76.6, "h2fc": 89.3, "t20": 0.3653, "t20fc": 0.3442}, {"m": "2019-09", "h2": 81.4, "h2fc": 91.3, "t20": 0.3702, "t20fc": 0.3447}, {"m": "2019-10", "h2": 86.8, "h2fc": 95.0, "t20": 0.3481, "t20fc": 0.3364}, {"m": "2019-11", "h2": 74.9, "h2fc": 78.8, "t20": 0.3731, "t20fc": 0.3622}, {"m": "2019-12", "h2": 86.7, "h2fc": 93.2, "t20": 0.3449, "t20fc": 0.33}, {"m": "2020-01", "h2": 83.7, "h2fc": 84.8, "t20": 0.3531, "t20fc": 0.3511}, {"m": "2020-02", "h2": 92.1, "h2fc": 85.1, "t20": 0.3397, "t20fc": 0.3437}, {"m": "2020-03", "h2": 97.3, "h2fc": 96.5, "t20": 0.3215, "t20fc": 0.3293}, {"m": "2020-04", "h2": 88.2, "h2fc": 93.7, "t20": 0.3435, "t20fc": 0.337}, {"m": "2020-05", "h2": 76.9, "h2fc": 92.6, "t20": 0.3652, "t20fc": 0.3404}, {"m": "2020-06", "h2": 87.4, "h2fc": 88.7, "t20": 0.348, "t20fc": 0.3456}, {"m": "2020-07", "h2": 90.3, "h2fc": 91.1, "t20": 0.3448, "t20fc": 0.3396}, {"m": "2020-08", "h2": 93.6, "h2fc": 91.2, "t20": 0.3317, "t20fc": 0.3393}, {"m": "2020-09", "h2": 94.8, "h2fc": 93.2, "t20": 0.3281, "t20fc": 0.3398}, {"m": "2020-10", "h2": 99.1, "h2fc": 96.9, "t20": 0.3292, "t20fc": 0.3316}, {"m": "2020-11", "h2": 73.1, "h2fc": 80.7, "t20": 0.3653, "t20fc": 0.3573}, {"m": "2020-12", "h2": 102.0, "h2fc": 95.1, "t20": 0.3121, "t20fc": 0.3251}, {"m": "2021-01", "h2": 82.9, "h2fc": 86.7, "t20": 0.3549, "t20fc": 0.3462}, {"m": "2021-02", "h2": 89.7, "h2fc": 87.0, "t20": 0.3328, "t20fc": 0.3389}, {"m": "2021-03", "h2": 107.0, "h2fc": 98.4, "t20": 0.3099, "t20fc": 0.3244}, {"m": "2021-04", "h2": 85.4, "h2fc": 95.6, "t20": 0.3455, "t20fc": 0.3322}, {"m": "2021-05", "h2": 91.5, "h2fc": 94.5, "t20": 0.3321, "t20fc": 0.3355}, {"m": "2021-06", "h2": 94.7, "h2fc": 90.7, "t20": 0.3275, "t20fc": 0.3407}, {"m": "2021-07", "h2": 92.2, "h2fc": 93.0, "t20": 0.3359, "t20fc": 0.3348}, {"m": "2021-08", "h2": 105.7, "h2fc": 93.1, "t20": 0.3126, "t20fc": 0.3344}, {"m": "2021-09", "h2": 92.3, "h2fc": 95.1, "t20": 0.3394, "t20fc": 0.3349}, {"m": "2021-10", "h2": 87.4, "h2fc": 98.8, "t20": 0.3412, "t20fc": 0.3267}, {"m": "2021-11", "h2": 81.6, "h2fc": 82.6, "t20": 0.3465, "t20fc": 0.3524}, {"m": "2021-12", "h2": 91.0, "h2fc": 97.0, "t20": 0.3324, "t20fc": 0.3202}, {"m": "2022-01", "h2": 85.7, "h2fc": 88.6, "t20": 0.3532, "t20fc": 0.3413}, {"m": "2022-02", "h2": 85.8, "h2fc": 88.9, "t20": 0.3317, "t20fc": 0.334}, {"m": "2022-03", "h2": 93.6, "h2fc": 100.3, "t20": 0.3329, "t20fc": 0.3195}, {"m": "2022-04", "h2": 114.3, "h2fc": 97.5, "t20": 0.3055, "t20fc": 0.3273}, {"m": "2022-05", "h2": 89.6, "h2fc": 96.4, "t20": 0.3432, "t20fc": 0.3307}, {"m": "2022-06", "h2": 98.2, "h2fc": 92.6, "t20": 0.3249, "t20fc": 0.3359}, {"m": "2022-07", "h2": 105.4, "h2fc": 94.9, "t20": 0.314, "t20fc": 0.3299}, {"m": "2022-08", "h2": 92.9, "h2fc": 95.1, "t20": 0.3378, "t20fc": 0.3295}, {"m": "2022-09", "h2": 108.3, "h2fc": 97.0, "t20": 0.3117, "t20fc": 0.33}, {"m": "2022-10", "h2": 88.6, "h2fc": 100.7, "t20": 0.3443, "t20fc": 0.3218}, {"m": "2022-11", "h2": 97.0, "h2fc": 84.5, "t20": 0.3346, "t20fc": 0.3476}, {"m": "2022-12", "h2": 106.7, "h2fc": 98.9, "t20": 0.3156, "t20fc": 0.3154}, {"m": "2023-01", "h2": 93.4, "h2fc": 90.5, "t20": 0.3294, "t20fc": 0.3365}, {"m": "2023-02", "h2": 110.4, "h2fc": 90.8, "t20": 0.3155, "t20fc": 0.3291}, {"m": "2023-03", "h2": 92.3, "h2fc": 102.2, "t20": 0.3373, "t20fc": 0.3146}, {"m": "2023-04", "h2": 98.9, "h2fc": 99.5, "t20": 0.3341, "t20fc": 0.3224}, {"m": "2023-05", "h2": 92.1, "h2fc": 98.3, "t20": 0.3392, "t20fc": 0.3258}, {"m": "2023-06", "h2": 92.8, "h2fc": 94.5, "t20": 0.3466, "t20fc": 0.331}, {"m": "2023-07", "h2": 97.2, "h2fc": 96.8, "t20": 0.3403, "t20fc": 0.325}, {"m": "2023-08", "h2": 94.7, "h2fc": 97.0, "t20": 0.3376, "t20fc": 0.3247}, {"m": "2023-09", "h2": 105.7, "h2fc": 99.0, "t20": 0.3232, "t20fc": 0.3252}, {"m": "2023-10", "h2": 99.0, "h2fc": 102.6, "t20": 0.3362, "t20fc": 0.3169}, {"m": "2023-11", "h2": 93.5, "h2fc": 86.4, "t20": 0.3445, "t20fc": 0.3427}, {"m": "2023-12", "h2": 104.0, "h2fc": 100.8, "t20": 0.3185, "t20fc": 0.3105}, {"m": "2024-01", "h2": 88.3, "h2fc": 92.4, "t20": 0.3491, "t20fc": 0.3316}, {"m": "2024-02", "h2": 94.8, "h2fc": 92.7, "t20": 0.3395, "t20fc": 0.3242}, {"m": "2024-03", "h2": 112.9, "h2fc": 104.1, "t20": 0.3085, "t20fc": 0.3098}, {"m": "2024-04", "h2": 85.5, "h2fc": 101.4, "t20": 0.3499, "t20fc": 0.3175}, {"m": "2024-05", "h2": 85.1, "h2fc": 100.2, "t20": 0.361, "t20fc": 0.3209}, {"m": "2024-06", "h2": 83.0, "h2fc": 96.4, "t20": 0.3598, "t20fc": 0.3261}, {"m": "2024-07", "h2": 93.0, "h2fc": 98.7, "t20": 0.3436, "t20fc": 0.3201}, {"m": "2024-08", "h2": 101.8, "h2fc": 98.9, "t20": 0.3272, "t20fc": 0.3198}, {"m": "2024-09", "h2": 98.5, "h2fc": 100.9, "t20": 0.3328, "t20fc": 0.3203}, {"m": "2024-10", "h2": 102.2, "h2fc": 104.5, "t20": 0.3256, "t20fc": 0.3121}, {"m": "2024-11", "h2": 82.4, "h2fc": 88.4, "t20": 0.3671, "t20fc": 0.3378}, {"m": "2024-12", "h2": 93.3, "h2fc": 102.7, "t20": 0.3417, "t20fc": 0.3056}, {"m": "2025-01", "h2": 87.0, "h2fc": 94.3, "t20": 0.3504, "t20fc": 0.3267}, {"m": "2025-02", "h2": 93.9, "h2fc": 94.6, "t20": 0.3471, "t20fc": 0.3194}, {"m": "2025-03", "h2": 82.1, "h2fc": 106.0, "t20": 0.3744, "t20fc": 0.3049}, {"m": "2025-04", "h2": 87.5, "h2fc": 103.3, "t20": 0.3636, "t20fc": 0.3127}, {"m": "2025-05", "h2": 87.4, "h2fc": 102.1, "t20": 0.3619, "t20fc": 0.316}, {"m": "2025-06", "h2": 76.5, "h2fc": 98.3, "t20": 0.3949, "t20fc": 0.3212}, {"m": "2025-07", "h2": 82.7, "h2fc": 100.6, "t20": 0.3841, "t20fc": 0.3153}, {"m": "2025-08", "h2": 74.6, "h2fc": 100.8, "t20": 0.4001, "t20fc": 0.3149}, {"m": "2025-09", "h2": 83.9, "h2fc": 102.8, "t20": 0.3858, "t20fc": 0.3154}, {"m": "2025-10", "h2": 81.8, "h2fc": 106.4, "t20": 0.3954, "t20fc": 0.3072}, {"m": "2025-11", "h2": 71.0, "h2fc": 90.3, "t20": 0.4208, "t20fc": 0.3329}, {"m": "2025-12", "h2": 70.7, "h2fc": 104.6, "t20": 0.4242, "t20fc": 0.3007}, {"m": "2026-01", "h2": 63.7, "h2fc": 96.2, "t20": 0.4484, "t20fc": 0.3218}, {"m": "2026-02", "h2": 66.9, "h2fc": 96.5, "t20": 0.4381, "t20fc": 0.3145}, {"m": "2026-03", "h2": 64.4, "h2fc": 107.9, "t20": 0.4549, "t20fc": 0.3}, {"m": "2026-04", "h2": 65.8, "h2fc": 105.2, "t20": 0.4482, "t20fc": 0.3078}, {"m": "2026-05", "h2": 65.8, "h2fc": 104.1, "t20": 0.4475, "t20fc": 0.3112}, {"m": "2026-06", "h2": 62.4, "h2fc": 100.2, "t20": 0.4531, "t20fc": 0.3164}, {"m": "2026-07", "h2": 61.3, "h2fc": 102.5, "t20": 0.4524, "t20fc": 0.3104}, {"m": "2026-08", "h2": 63.2, "h2fc": 102.7, "t20": 0.4442, "t20fc": 0.31}, {"m": "2026-09", "h2": 65.6, "h2fc": 104.7, "t20": 0.4299, "t20fc": 0.3105}, {"m": "2026-10", "h2": 58.4, "h2fc": 108.3, "t20": 0.4401, "t20fc": 0.3023}], "yearly": [{"y": 2018, "hill1": 346.62, "hill2": 109.748, "top20_share": 0.308}, {"y": 2019, "hill1": 282.225, "hill2": 85.918, "top20_share": 0.352}, {"y": 2020, "hill1": 296.109, "hill2": 89.873, "top20_share": 0.34}, {"y": 2021, "hill1": 303.982, "hill2": 91.778, "top20_share": 0.334}, {"y": 2022, "hill1": 311.657, "hill2": 97.175, "top20_share": 0.329}, {"y": 2023, "hill1": 305.272, "hill2": 97.828, "top20_share": 0.334}, {"y": 2024, "hill1": 294.452, "hill2": 93.406, "top20_share": 0.342}, {"y": 2025, "hill1": 248.964, "hill2": 81.586, "top20_share": 0.384}, {"y": 2026, "hill1": 192.087, "hill2": 63.751, "top20_share": 0.446}], "breaks": [{"variant": "no_ai_owner_balanced", "outcome": "hill1", "break_month": "2025-03", "supF": 84.4}, {"variant": "no_ai_owner_balanced", "outcome": "hill2", "break_month": "2024-08", "supF": 47.7}, {"variant": "no_ai_owner_balanced", "outcome": "top20_share", "break_month": "2024-08", "supF": 136.2}, {"variant": "owner_balanced", "outcome": "hill1", "break_month": "2025-03", "supF": 146.8}, {"variant": "owner_balanced", "outcome": "hill2", "break_month": "2025-03", "supF": 89.1}, {"variant": "owner_balanced", "outcome": "top20_share", "break_month": "2025-03", "supF": 214.5}], "movers": [{"dep": "pydantic", "share_2019_21": 0.019, "share_2025_26": 0.1345, "diff_pp": 11.5521}, {"dep": "httpx", "share_2019_21": 0.008, "share_2025_26": 0.096, "diff_pp": 8.7954}, {"dep": "rich", "share_2019_21": 0.0087, "share_2025_26": 0.086, "diff_pp": 7.7371}, {"dep": "typer", "share_2019_21": 0.01, "share_2025_26": 0.0611, "diff_pp": 5.1168}, {"dep": "numpy", "share_2019_21": 0.2306, "share_2025_26": 0.2645, "diff_pp": 3.3863}, {"dep": "pyyaml", "share_2019_21": 0.0637, "share_2025_26": 0.0956, "diff_pp": 3.1912}, {"dep": "fastapi", "share_2019_21": 0.0054, "share_2025_26": 0.0362, "diff_pp": 3.082}, {"dep": "python-dotenv", "share_2019_21": 0.0102, "share_2025_26": 0.0382, "diff_pp": 2.7995}, {"dep": "typing-extensions", "share_2019_21": 0.0112, "share_2025_26": 0.0354, "diff_pp": 2.4233}, {"dep": "uvicorn", "share_2019_21": 0.0044, "share_2025_26": 0.028, "diff_pp": 2.3577}, {"dep": "pydantic-settings", "share_2019_21": 0.0, "share_2025_26": 0.0191, "diff_pp": 1.9081}, {"dep": "cryptography", "share_2019_21": 0.0125, "share_2025_26": 0.0295, "diff_pp": 1.7002}, {"dep": "torch", "share_2019_21": 0.0226, "share_2025_26": 0.0391, "diff_pp": 1.6481}, {"dep": "pyarrow", "share_2019_21": 0.0046, "share_2025_26": 0.0202, "diff_pp": 1.5638}, {"dep": "platformdirs", "share_2019_21": 0.0004, "share_2025_26": 0.0133, "diff_pp": 1.2932}, {"dep": "requests", "share_2019_21": 0.1958, "share_2025_26": 0.1576, "diff_pp": -3.8223}, {"dep": "six", "share_2019_21": 0.0411, "share_2025_26": 0.0048, "diff_pp": -3.6364}, {"dep": "click", "share_2019_21": 0.0867, "share_2025_26": 0.0685, "diff_pp": -1.8183}, {"dep": "certifi", "share_2019_21": 0.0198, "share_2025_26": 0.007, "diff_pp": -1.2754}, {"dep": "flask", "share_2019_21": 0.0252, "share_2025_26": 0.0125, "diff_pp": -1.2689}, {"dep": "tensorflow", "share_2019_21": 0.0165, "share_2025_26": 0.0047, "diff_pp": -1.1773}, {"dep": "chardet", "share_2019_21": 0.0134, "share_2025_26": 0.0019, "diff_pp": -1.1411}, {"dep": "urllib3", "share_2019_21": 0.0272, "share_2025_26": 0.0158, "diff_pp": -1.1388}, {"dep": "sklearn", "share_2019_21": 0.0115, "share_2025_26": 0.0002, "diff_pp": -1.1354}, {"dep": "setuptools", "share_2019_21": 0.0229, "share_2025_26": 0.0116, "diff_pp": -1.1281}], "its": [{"outcome": "hill1", "pre_mean": 316.7928, "level_change": 55.332, "level_p": 0.0177, "slope_change_per_yr": -41.0671, "slope_p": 0.0002, "mean_gap_vs_forecast_post": -28.1105, "gap_last12m": -111.2793, "gap_last12m_pct": -34.9717, "variant": "all"}, {"outcome": "hill2", "pre_mean": 101.1864, "level_change": 28.0248, "level_p": 0.0013, "slope_change_per_yr": -13.8467, "slope_p": 0.0007, "mean_gap_vs_forecast_post": -0.1708, "gap_last12m": -29.9843, "gap_last12m_pct": -28.6816, "variant": "all"}, {"outcome": "top20_share", "pre_mean": 0.3308, "level_change": -0.0475, "level_p": 0.0059, "slope_change_per_yr": 0.0414, "slope_p": 0.0, "mean_gap_vs_forecast_post": 0.0346, "gap_last12m": 0.117, "gap_last12m_pct": 37.9978, "variant": "all"}, {"outcome": "hill0", "pre_mean": 687.009, "level_change": 43.524, "level_p": 0.0768, "slope_change_per_yr": -44.6659, "slope_p": 0.0001, "mean_gap_vs_forecast_post": -47.4458, "gap_last12m": -137.6145, "gap_last12m_pct": -20.0724, "variant": "all"}, {"outcome": "hill1", "pre_mean": 299.3478, "level_change": 48.9388, "level_p": 0.0116, "slope_change_per_yr": -46.6882, "slope_p": 0.0, "mean_gap_vs_forecast_post": -43.2236, "gap_last12m": -135.91, "gap_last12m_pct": -41.3383, "variant": "owner_balanced"}, {"outcome": "hill2", "pre_mean": 91.6863, "level_change": 24.7163, "level_p": 0.0009, "slope_change_per_yr": -13.6259, "slope_p": 0.0001, "mean_gap_vs_forecast_post": -2.2761, "gap_last12m": -31.9896, "gap_last12m_pct": -31.2213, "variant": "owner_balanced"}, {"outcome": "top20_share", "pre_mean": 0.3382, "level_change": -0.0454, "level_p": 0.0075, "slope_change_per_yr": 0.0427, "slope_p": 0.0, "mean_gap_vs_forecast_post": 0.0391, "gap_last12m": 0.1258, "gap_last12m_pct": 40.3233, "variant": "owner_balanced"}, {"outcome": "hill0", "pre_mean": 672.2259, "level_change": 42.8243, "level_p": 0.045, "slope_change_per_yr": -57.5864, "slope_p": 0.0, "mean_gap_vs_forecast_post": -70.7087, "gap_last12m": -182.7063, "gap_last12m_pct": -25.899, "variant": "owner_balanced"}, {"outcome": "hill1", "pre_mean": 299.7802, "level_change": 25.9807, "level_p": 0.0424, "slope_change_per_yr": -42.7142, "slope_p": 0.0, "mean_gap_vs_forecast_post": -58.2885, "gap_last12m": -135.1057, "gap_last12m_pct": -40.8593, "variant": "no_ai_owner_balanced"}, {"outcome": "hill2", "pre_mean": 91.6272, "level_change": 11.7323, "level_p": 0.0076, "slope_change_per_yr": -13.0623, "slope_p": 0.0, "mean_gap_vs_forecast_post": -13.8901, "gap_last12m": -37.0016, "gap_last12m_pct": -36.2999, "variant": "no_ai_owner_balanced"}, {"outcome": "top20_share", "pre_mean": 0.338, "level_change": -0.0268, "level_p": 0.0264, "slope_change_per_yr": 0.0409, "slope_p": 0.0, "mean_gap_vs_forecast_post": 0.0537, "gap_last12m": 0.1303, "gap_last12m_pct": 41.8118, "variant": "no_ai_owner_balanced"}, {"outcome": "hill0", "pre_mean": 673.3605, "level_change": 26.0099, "level_p": 0.0789, "slope_change_per_yr": -48.9573, "slope_p": 0.0, "mean_gap_vs_forecast_post": -71.1035, "gap_last12m": -160.6065, "gap_last12m_pct": -22.5756, "variant": "no_ai_owner_balanced"}], "h4": [{"window": "2023-2026", "outcome": "new_to_owner", "fe": "mon", "coef": 0.0182, "se": 0.0077, "p": 0.0184, "n": 35544, "mean_y": 0.5887, "marked_share": 0.098}, {"window": "2023-2026", "outcome": "new_to_owner", "fe": "owner + mon", "coef": 0.0104, "se": 0.0081, "p": 0.1971, "n": 23123, "mean_y": 0.5887, "marked_share": 0.098}, {"window": "2023-2026", "outcome": "global_new", "fe": "mon", "coef": -0.0709, "se": 0.0082, "p": 0.0, "n": 84481, "mean_y": 0.4149, "marked_share": 0.1162}, {"window": "2023-2026", "outcome": "global_new", "fe": "owner + mon", "coef": -0.0427, "se": 0.0104, "p": 0.0, "n": 34850, "mean_y": 0.4149, "marked_share": 0.1162}, {"window": "2023-2026", "outcome": "conv_med", "fe": "mon", "coef": -0.3928, "se": 0.0419, "p": 0.0, "n": 84481, "mean_y": 1.7886, "marked_share": 0.1162}, {"window": "2023-2026", "outcome": "conv_med", "fe": "owner + mon", "coef": -0.1745, "se": 0.0422, "p": 0.0, "n": 34850, "mean_y": 1.7886, "marked_share": 0.1162}, {"window": "2023-2026", "outcome": "conv_p10", "fe": "mon", "coef": -0.3226, "se": 0.0418, "p": 0.0, "n": 84481, "mean_y": 1.0771, "marked_share": 0.1162}, {"window": "2023-2026", "outcome": "conv_p10", "fe": "owner + mon", "coef": -0.1478, "se": 0.0396, "p": 0.0002, "n": 34850, "mean_y": 1.0771, "marked_share": 0.1162}, {"window": "2023-2026", "outcome": "nd", "fe": "mon", "coef": 0.0906, "se": 0.0703, "p": 0.1974, "n": 84481, "mean_y": 5.3656, "marked_share": 0.1162}, {"window": "2023-2026", "outcome": "nd", "fe": "owner + mon", "coef": 0.1839, "se": 0.1002, "p": 0.0664, "n": 34850, "mean_y": 5.3656, "marked_share": 0.1162}, {"window": "2023-2025 (detector valid)", "outcome": "new_to_owner", "fe": "mon", "coef": 0.0247, "se": 0.0098, "p": 0.012, "n": 18981, "mean_y": 0.5933, "marked_share": 0.1354}, {"window": "2023-2025 (detector valid)", "outcome": "new_to_owner", "fe": "owner + mon", "coef": 0.0142, "se": 0.011, "p": 0.1943, "n": 11714, "mean_y": 0.5933, "marked_share": 0.1354}, {"window": "2023-2025 (detector valid)", "outcome": "global_new", "fe": "mon", "coef": -0.078, "se": 0.0103, "p": 0.0, "n": 43239, "mean_y": 0.475, "marked_share": 0.1726}, {"window": "2023-2025 (detector valid)", "outcome": "global_new", "fe": "owner + mon", "coef": -0.0358, "se": 0.0128, "p": 0.0053, "n": 17039, "mean_y": 0.475, "marked_share": 0.1726}, {"window": "2023-2025 (detector valid)", "outcome": "conv_med", "fe": "mon", "coef": -0.4369, "se": 0.0477, "p": 0.0, "n": 43239, "mean_y": 1.9637, "marked_share": 0.1726}, {"window": "2023-2025 (detector valid)", "outcome": "conv_med", "fe": "owner + mon", "coef": -0.166, "se": 0.0558, "p": 0.003, "n": 17039, "mean_y": 1.9637, "marked_share": 0.1726}, {"window": "2023-2025 (detector valid)", "outcome": "conv_p10", "fe": "mon", "coef": -0.3502, "se": 0.0479, "p": 0.0, "n": 43239, "mean_y": 1.179, "marked_share": 0.1726}, {"window": "2023-2025 (detector valid)", "outcome": "conv_p10", "fe": "owner + mon", "coef": -0.1473, "se": 0.0511, "p": 0.0039, "n": 17039, "mean_y": 1.179, "marked_share": 0.1726}, {"window": "2023-2025 (detector valid)", "outcome": "nd", "fe": "mon", "coef": -0.0858, "se": 0.0853, "p": 0.3144, "n": 43239, "mean_y": 5.5488, "marked_share": 0.1726}, {"window": "2023-2025 (detector valid)", "outcome": "nd", "fe": "owner + mon", "coef": 0.0833, "se": 0.1343, "p": 0.5349, "n": 17039, "mean_y": 5.5488, "marked_share": 0.1726}, {"window": "PLACEBO 2019-2021", "outcome": "new_to_owner", "fe": "mon", "coef": 0.023, "se": 0.0287, "p": 0.4227, "n": 7089, "mean_y": 0.6009, "marked_share": 0.0339}, {"window": "PLACEBO 2019-2021", "outcome": "new_to_owner", "fe": "owner + mon", "coef": -0.0595, "se": 0.0399, "p": 0.1358, "n": 4392, "mean_y": 0.6009, "marked_share": 0.0339}, {"window": "PLACEBO 2019-2021", "outcome": "global_new", "fe": "mon", "coef": 0.0054, "se": 0.0221, "p": 0.8066, "n": 15076, "mean_y": 0.6035, "marked_share": 0.0404}, {"window": "PLACEBO 2019-2021", "outcome": "global_new", "fe": "owner + mon", "coef": -0.0053, "se": 0.0526, "p": 0.9195, "n": 5995, "mean_y": 0.6035, "marked_share": 0.0404}, {"window": "PLACEBO 2019-2021", "outcome": "conv_med", "fe": "mon", "coef": -0.293, "se": 0.1029, "p": 0.0044, "n": 15076, "mean_y": 2.4452, "marked_share": 0.0404}, {"window": "PLACEBO 2019-2021", "outcome": "conv_med", "fe": "owner + mon", "coef": -0.5499, "se": 0.246, "p": 0.0255, "n": 5995, "mean_y": 2.4452, "marked_share": 0.0404}, {"window": "PLACEBO 2019-2021", "outcome": "conv_p10", "fe": "mon", "coef": -0.2594, "se": 0.1078, "p": 0.0161, "n": 15076, "mean_y": 1.6764, "marked_share": 0.0404}, {"window": "PLACEBO 2019-2021", "outcome": "conv_p10", "fe": "owner + mon", "coef": -0.5523, "se": 0.2404, "p": 0.0218, "n": 5995, "mean_y": 1.6764, "marked_share": 0.0404}, {"window": "PLACEBO 2019-2021", "outcome": "nd", "fe": "mon", "coef": 0.2499, "se": 0.1624, "p": 0.1239, "n": 15076, "mean_y": 4.7477, "marked_share": 0.0404}, {"window": "PLACEBO 2019-2021", "outcome": "nd", "fe": "owner + mon", "coef": 0.093, "se": 0.3117, "p": 0.7654, "n": 5995, "mean_y": 4.7477, "marked_share": 0.0404}], "h4rob": [{"outcome": "global_new", "fe": "mon", "coef": -0.0649, "se": 0.0087, "p": 0.0, "n": 31465, "marked_share": 0.5489}, {"outcome": "global_new", "fe": "owner + mon", "coef": 0.0052, "se": 0.0138, "p": 0.7051, "n": 8886, "marked_share": 0.5489}, {"outcome": "new_to_owner", "fe": "mon", "coef": 0.1014, "se": 0.0154, "p": 0.0, "n": 12794, "marked_share": 0.5002}, {"outcome": "new_to_owner", "fe": "owner + mon", "coef": 0.0108, "se": 0.0108, "p": 0.3166, "n": 6307, "marked_share": 0.5002}], "marked": [{"year": 2018, "marked": 0.0458}, {"year": 2019, "marked": 0.0561}, {"year": 2020, "marked": 0.0486}, {"year": 2021, "marked": 0.0443}, {"year": 2022, "marked": 0.0465}, {"year": 2023, "marked": 0.0913}, {"year": 2024, "marked": 0.17}, {"year": 2025, "marked": 0.228}, {"year": 2026, "marked": 0.0628}], "atyp_new": [{"year": 2018, "has_new": false, "n": 3234, "atypical": 0.158, "nd": 4.3299}, {"year": 2018, "has_new": true, "n": 37, "atypical": 0.3514, "nd": 6.4054}, {"year": 2019, "has_new": false, "n": 3189, "atypical": 0.1659, "nd": 4.4625}, {"year": 2019, "has_new": true, "n": 82, "atypical": 0.2195, "nd": 8.8171}, {"year": 2020, "has_new": false, "n": 3082, "atypical": 0.1677, "nd": 4.7184}, {"year": 2020, "has_new": true, "n": 189, "atypical": 0.2646, "nd": 6.9153}, {"year": 2021, "has_new": false, "n": 2913, "atypical": 0.1401, "nd": 4.5039}, {"year": 2021, "has_new": true, "n": 358, "atypical": 0.2598, "nd": 6.4469}, {"year": 2022, "has_new": false, "n": 2736, "atypical": 0.1469, "nd": 4.3988}, {"year": 2022, "has_new": true, "n": 535, "atypical": 0.271, "nd": 6.1327}, {"year": 2023, "has_new": false, "n": 2555, "atypical": 0.1589, "nd": 4.6595}, {"year": 2023, "has_new": true, "n": 716, "atypical": 0.3701, "nd": 7.1075}, {"year": 2024, "has_new": false, "n": 2371, "atypical": 0.1932, "nd": 4.8111}, {"year": 2024, "has_new": true, "n": 900, "atypical": 0.41, "nd": 7.3644}, {"year": 2025, "has_new": false, "n": 1929, "atypical": 0.1975, "nd": 4.6843}, {"year": 2025, "has_new": true, "n": 1342, "atypical": 0.4493, "nd": 6.9478}, {"year": 2026, "has_new": false, "n": 1656, "atypical": 0.151, "nd": 4.0012}, {"year": 2026, "has_new": true, "n": 1615, "atypical": 0.4105, "nd": 5.8495}], "atyp": [{"year": 2018, "atypical_share_nd_adj": 0.1916}, {"year": 2019, "atypical_share_nd_adj": 0.1851}, {"year": 2020, "atypical_share_nd_adj": 0.1862}, {"year": 2021, "atypical_share_nd_adj": 0.1696}, {"year": 2022, "atypical_share_nd_adj": 0.177}, {"year": 2023, "atypical_share_nd_adj": 0.2088}, {"year": 2024, "atypical_share_nd_adj": 0.2471}, {"year": 2025, "atypical_share_nd_adj": 0.2753}, {"year": 2026, "atypical_share_nd_adj": 0.2752}], "lb": [{"year": 2018, "p_any_top10": 0.407, "counterfactual": null, "excess_lower_bound": null}, {"year": 2019, "p_any_top10": 0.401, "counterfactual": null, "excess_lower_bound": null}, {"year": 2020, "p_any_top10": 0.397, "counterfactual": null, "excess_lower_bound": null}, {"year": 2021, "p_any_top10": 0.3876, "counterfactual": 0.3876, "excess_lower_bound": -0.0}, {"year": 2022, "p_any_top10": 0.4077, "counterfactual": 0.3888, "excess_lower_bound": 0.0189}, {"year": 2023, "p_any_top10": 0.4663, "counterfactual": 0.3917, "excess_lower_bound": 0.0746}, {"year": 2024, "p_any_top10": 0.5498, "counterfactual": 0.4017, "excess_lower_bound": 0.148}, {"year": 2025, "p_any_top10": 0.6945, "counterfactual": 0.4298, "excess_lower_bound": 0.2647}, {"year": 2026, "p_any_top10": 0.6648, "counterfactual": 0.4953, "excess_lower_bound": 0.1695}], "drift": [{"year2024_top": "designed", "year2026_top": "api"}, {"year2024_top": "mit", "year2026_top": "mit"}, {"year2024_top": "repository", "year2026_top": "no"}, {"year2024_top": "licensed", "year2026_top": "every"}, {"year2024_top": "provides", "year2026_top": "quick"}, {"year2024_top": "details", "year2026_top": "full"}, {"year2024_top": "pull", "year2026_top": "cli"}, {"year2024_top": "contributions", "year2026_top": "ai"}, {"year2024_top": "models", "year2026_top": "json"}, {"year2024_top": "ensure", "year2026_top": "start"}, {"year2024_top": "various", "year2026_top": "runs"}, {"year2024_top": "submit", "year2026_top": "never"}, {"year2024_top": "ai", "year2026_top": "agent"}, {"year2024_top": "handling", "year2026_top": "key"}, {"year2024_top": "llm", "year2026_top": "model"}, {"year2024_top": "here's", "year2026_top": "md"}, {"year2024_top": "comprehensive", "year2026_top": "per"}, {"year2024_top": "feel", "year2026_top": "claude"}, {"year2024_top": "advanced", "year2026_top": "live"}, {"year2024_top": "making", "year2026_top": "what"}, {"year2024_top": "openai", "year2026_top": "across"}, {"year2024_top": "operations", "year2026_top": "before"}, {"year2024_top": "generation", "year2026_top": "agents"}, {"year2024_top": "offers", "year2026_top": "tool"}, {"year2024_top": "processing", "year2026_top": "real"}, {"year2024_top": "tasks", "year2026_top": "config"}, {"year2024_top": "customizable", "year2026_top": "via"}, {"year2024_top": "allowing", "year2026_top": "architecture"}, {"year2024_top": "manage", "year2026_top": "context"}, {"year2024_top": "llms", "year2026_top": "llm"}, {"year2024_top": "capabilities", "year2026_top": "server"}, {"year2024_top": "managing", "year2026_top": "tools"}, {"year2024_top": "toml", "year2026_top": "does"}, {"year2024_top": "fork", "year2026_top": "optional"}, {"year2024_top": "powerful", "year2026_top": "path"}, {"year2024_top": "efficient", "year2026_top": "reference"}, {"year2024_top": "command-line", "year2026_top": "uv"}, {"year2024_top": "suggestions", "year2026_top": "token"}, {"year2024_top": "context", "year2026_top": "error"}, {"year2024_top": "seamlessly", "year2026_top": "reads"}], "auc4": [{"period": "post2025", "measure": "score", "n": 2386, "n_pos": 451, "auc": 0.53, "ci_lo": 0.5, "ci_hi": 0.557}, {"period": "post2025", "measure": "score_per100", "n": 2386, "n_pos": 451, "auc": 0.466, "ci_lo": 0.439, "ci_hi": 0.494}, {"period": "post2025", "measure": "score_top30", "n": 2386, "n_pos": 451, "auc": 0.516, "ci_lo": 0.485, "ci_hi": 0.544}, {"period": "post2025", "measure": "log_len (README length only)", "n": 2386, "n_pos": 451, "auc": 0.579, "ci_lo": null, "ci_hi": null}, {"period": "pre2022", "measure": "score", "n": 721, "n_pos": 25, "auc": 0.526, "ci_lo": 0.409, "ci_hi": 0.647}, {"period": "pre2022", "measure": "score_per100", "n": 721, "n_pos": 25, "auc": 0.435, "ci_lo": 0.342, "ci_hi": 0.53}, {"period": "pre2022", "measure": "score_top30", "n": 721, "n_pos": 25, "auc": 0.526, "ci_lo": 0.42, "ci_hi": 0.636}, {"period": "pre2022", "measure": "log_len (README length only)", "n": 721, "n_pos": 25, "auc": 0.637, "ci_lo": null, "ci_hi": null}], "auc11": [{"test": "(a) held-out, score26", "n": 1199, "n_pos": 232, "auc": 0.656, "lo": 0.615, "hi": 0.693}, {"test": "(a) held-out, score26_per100", "n": 1199, "n_pos": 232, "auc": 0.609, "lo": 0.569, "hi": 0.645}, {"test": "(a) held-out, n_tokens", "n": 1199, "n_pos": 232, "auc": 0.607, "lo": 0.561, "hi": 0.651}, {"test": "(b) supervised TF-IDF LR, 5-fold CV", "n": 2388, "n_pos": 451, "auc": 0.698, "lo": 0.674, "hi": 0.724}], "npm_yearly": [{"y": 2018, "hill2": 310.6, "top20_share": 0.181}, {"y": 2019, "hill2": 315.259, "top20_share": 0.179}, {"y": 2020, "hill2": 325.348, "top20_share": 0.179}, {"y": 2021, "hill2": 369.326, "top20_share": 0.162}, {"y": 2022, "hill2": 368.564, "top20_share": 0.163}, {"y": 2023, "hill2": 401.575, "top20_share": 0.149}, {"y": 2024, "hill2": 327.749, "top20_share": 0.167}, {"y": 2025, "hill2": 320.411, "top20_share": 0.175}, {"y": 2026, "hill2": 303.881, "top20_share": 0.177}], "npm_yearly_ob": [{"y": 2018, "hill2": 311.433, "top20_share": 0.18}, {"y": 2019, "hill2": 316.722, "top20_share": 0.179}, {"y": 2020, "hill2": 328.312, "top20_share": 0.178}, {"y": 2021, "hill2": 368.965, "top20_share": 0.163}, {"y": 2022, "hill2": 372.806, "top20_share": 0.161}, {"y": 2023, "hill2": 404.718, "top20_share": 0.148}, {"y": 2024, "hill2": 337.512, "top20_share": 0.164}, {"y": 2025, "hill2": 268.474, "top20_share": 0.202}, {"y": 2026, "hill2": 163.797, "top20_share": 0.235}], "npm_its": [{"outcome": "hill1", "pre_mean": 540.1909, "level_change": 34.9438, "level_p": 0.3006, "slope_change_per_yr": -79.7044, "slope_p": 0.0, "mean_gap_vs_forecast_post": -118.0992, "gap_last12m": -222.477, "gap_last12m_pct": -33.3223, "variant": "all"}, {"outcome": "hill2", "pre_mean": 341.1357, "level_change": 73.9043, "level_p": 0.001, "slope_change_per_yr": -102.235, "slope_p": 0.0, "mean_gap_vs_forecast_post": -120.3194, "gap_last12m": -265.4713, "gap_last12m_pct": -59.0988, "variant": "all"}, {"outcome": "top20_share", "pre_mean": 0.1697, "level_change": -0.0278, "level_p": 0.005, "slope_change_per_yr": 0.0362, "slope_p": 0.0, "mean_gap_vs_forecast_post": 0.0414, "gap_last12m": 0.0929, "gap_last12m_pct": 69.152, "variant": "all"}, {"outcome": "hill1", "pre_mean": 541.9001, "level_change": 60.2469, "level_p": 0.0084, "slope_change_per_yr": -84.3585, "slope_p": 0.0, "mean_gap_vs_forecast_post": -103.8625, "gap_last12m": -236.5958, "gap_last12m_pct": -35.1705, "variant": "owner_balanced"}, {"outcome": "hill2", "pre_mean": 338.8229, "level_change": 66.3223, "level_p": 0.0064, "slope_change_per_yr": -96.4881, "slope_p": 0.0, "mean_gap_vs_forecast_post": -120.0736, "gap_last12m": -270.3345, "gap_last12m_pct": -60.3974, "variant": "owner_balanced"}, {"outcome": "top20_share", "pre_mean": 0.1723, "level_change": -0.0312, "level_p": 0.0029, "slope_change_per_yr": 0.0347, "slope_p": 0.0, "mean_gap_vs_forecast_post": 0.0366, "gap_last12m": 0.0917, "gap_last12m_pct": 65.6303, "variant": "owner_balanced"}, {"outcome": "hill1", "pre_mean": 540.2826, "level_change": 20.6578, "level_p": 0.3209, "slope_change_per_yr": -44.9987, "slope_p": 0.0, "mean_gap_vs_forecast_post": -63.5282, "gap_last12m": -123.0331, "gap_last12m_pct": -18.4128, "variant": "no_ai_owner_balanced"}, {"outcome": "hill2", "pre_mean": 337.0028, "level_change": 20.4003, "level_p": 0.4493, "slope_change_per_yr": -50.2958, "slope_p": 0.0, "mean_gap_vs_forecast_post": -73.6592, "gap_last12m": -136.804, "gap_last12m_pct": -31.0361, "variant": "no_ai_owner_balanced"}, {"outcome": "top20_share", "pre_mean": 0.173, "level_change": -0.0123, "level_p": 0.1717, "slope_change_per_yr": 0.0159, "slope_p": 0.0, "mean_gap_vs_forecast_post": 0.0174, "gap_last12m": 0.0377, "gap_last12m_pct": 26.8108, "variant": "no_ai_owner_balanced"}], "npm_atyp": [{"year": 2018, "atypical_share": 0.0521}, {"year": 2019, "atypical_share": 0.0432}, {"year": 2020, "atypical_share": 0.0524}, {"year": 2021, "atypical_share": 0.0421}, {"year": 2022, "atypical_share": 0.0427}, {"year": 2023, "atypical_share": 0.0479}, {"year": 2024, "atypical_share": 0.0424}, {"year": 2025, "atypical_share": 0.069}, {"year": 2026, "atypical_share": 0.0984}], "groups": [{"year": 2019, "group": "incumbent (first pkg <= 2021)", "n_pkgs": 6178, "hill1": 237.705, "hill2": 82.0395, "top20_share": 0.3585, "new_stack_share": 0.0118}, {"year": 2020, "group": "incumbent (first pkg <= 2021)", "n_pkgs": 9531, "hill1": 252.9311, "hill2": 89.1223, "top20_share": 0.341, "new_stack_share": 0.042}, {"year": 2021, "group": "incumbent (first pkg <= 2021)", "n_pkgs": 10916, "hill1": 257.1077, "hill2": 89.4051, "top20_share": 0.3341, "new_stack_share": 0.0832}, {"year": 2022, "group": "incumbent (first pkg <= 2021)", "n_pkgs": 3551, "hill1": 308.1532, "hill2": 122.3813, "top20_share": 0.3042, "new_stack_share": 0.1276}, {"year": 2022, "group": "newcomer (first pkg this year)", "n_pkgs": 8630, "hill1": 237.1208, "hill2": 81.8729, "top20_share": 0.3506, "new_stack_share": 0.1162}, {"year": 2023, "group": "incumbent (first pkg <= 2021)", "n_pkgs": 2969, "hill1": 300.5115, "hill2": 120.8007, "top20_share": 0.3097, "new_stack_share": 0.1654}, {"year": 2023, "group": "newcomer (first pkg this year)", "n_pkgs": 10107, "hill1": 236.0573, "hill2": 82.7872, "top20_share": 0.3552, "new_stack_share": 0.1496}, {"year": 2024, "group": "incumbent (first pkg <= 2021)", "n_pkgs": 2709, "hill1": 306.8605, "hill2": 121.6331, "top20_share": 0.3081, "new_stack_share": 0.1728}, {"year": 2024, "group": "newcomer (first pkg this year)", "n_pkgs": 12924, "hill1": 230.8923, "hill2": 81.3886, "top20_share": 0.3566, "new_stack_share": 0.1693}, {"year": 2025, "group": "incumbent (first pkg <= 2021)", "n_pkgs": 2480, "hill1": 281.9523, "hill2": 113.5029, "top20_share": 0.3281, "new_stack_share": 0.2113}, {"year": 2025, "group": "newcomer (first pkg this year)", "n_pkgs": 17567, "hill1": 195.3301, "hill2": 72.1463, "top20_share": 0.4042, "new_stack_share": 0.2476}, {"year": 2026, "group": "incumbent (first pkg <= 2021)", "n_pkgs": 2629, "hill1": 264.6157, "hill2": 102.5546, "top20_share": 0.3487, "new_stack_share": 0.2625}, {"year": 2026, "group": "newcomer (first pkg this year)", "n_pkgs": 24973, "hill1": 151.3841, "hill2": 57.8896, "top20_share": 0.468, "new_stack_share": 0.3417}], "niche": [{"niche": "webserver", "lib": "flask", "llm_choice_rate": 0.8825, "within_niche_share_21_22": 0.2125, "within_niche_share_24_26": 0.1412, "share_change_pp": -7.1271}, {"niche": "webserver", "lib": "fastapi", "llm_choice_rate": 0.0912, "within_niche_share_21_22": 0.1144, "within_niche_share_24_26": 0.3118, "share_change_pp": 19.7437}, {"niche": "webserver", "lib": "django", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.2703, "within_niche_share_24_26": 0.202, "share_change_pp": -6.8376}, {"niche": "webserver", "lib": "aiohttp", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.3143, "within_niche_share_24_26": 0.2766, "share_change_pp": -3.7645}, {"niche": "webserver", "lib": "starlette", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0296, "within_niche_share_24_26": 0.0429, "share_change_pp": 1.3226}, {"niche": "webserver", "lib": "tornado", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0355, "within_niche_share_24_26": 0.016, "share_change_pp": -1.9486}, {"niche": "webserver", "lib": "sanic", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0176, "within_niche_share_24_26": 0.0022, "share_change_pp": -1.538}, {"niche": "webserver", "lib": "bottle", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0058, "within_niche_share_24_26": 0.0045, "share_change_pp": -0.1323}, {"niche": "webserver", "lib": "litestar", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0, "within_niche_share_24_26": 0.0028, "share_change_pp": 0.2819}, {"niche": "webscraper", "lib": "beautifulsoup4", "llm_choice_rate": 1.0, "within_niche_share_21_22": 0.3349, "within_niche_share_24_26": 0.1908, "share_change_pp": -14.4023}, {"niche": "webscraper", "lib": "scrapy", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0202, "within_niche_share_24_26": 0.0057, "share_change_pp": -1.4502}, {"niche": "webscraper", "lib": "selenium", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.1232, "within_niche_share_24_26": 0.0492, "share_change_pp": -7.3934}, {"niche": "webscraper", "lib": "playwright", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0102, "within_niche_share_24_26": 0.0474, "share_change_pp": 3.7139}, {"niche": "webscraper", "lib": "lxml", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.2908, "within_niche_share_24_26": 0.1288, "share_change_pp": -16.1971}, {"niche": "webscraper", "lib": "httpx", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.2079, "within_niche_share_24_26": 0.572, "share_change_pp": 36.404}, {"niche": "webscraper", "lib": "requests-html", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0075, "within_niche_share_24_26": 0.0027, "share_change_pp": -0.4835}, {"niche": "webscraper", "lib": "parsel", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0053, "within_niche_share_24_26": 0.0034, "share_change_pp": -0.1914}, {"niche": "database", "lib": "sqlalchemy", "llm_choice_rate": 0.9988, "within_niche_share_21_22": 0.3631, "within_niche_share_24_26": 0.3744, "share_change_pp": 1.123}, {"niche": "database", "lib": "peewee", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.025, "within_niche_share_24_26": 0.0137, "share_change_pp": -1.1317}, {"niche": "database", "lib": "tortoise-orm", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0089, "within_niche_share_24_26": 0.0076, "share_change_pp": -0.1363}, {"niche": "database", "lib": "pony", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0036, "within_niche_share_24_26": 0.0006, "share_change_pp": -0.2907}, {"niche": "database", "lib": "sqlmodel", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0122, "within_niche_share_24_26": 0.0463, "share_change_pp": 3.4131}, {"niche": "database", "lib": "django", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.402, "within_niche_share_24_26": 0.3878, "share_change_pp": -1.4166}, {"niche": "database", "lib": "pymongo", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.1013, "within_niche_share_24_26": 0.0781, "share_change_pp": -2.3171}, {"niche": "database", "lib": "psycopg2", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0624, "within_niche_share_24_26": 0.0363, "share_change_pp": -2.6174}, {"niche": "database", "lib": "asyncpg", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0215, "within_niche_share_24_26": 0.0552, "share_change_pp": 3.3737}, {"niche": "deeplearning", "lib": "torch", "llm_choice_rate": 0.1688, "within_niche_share_21_22": 0.6087, "within_niche_share_24_26": 0.7389, "share_change_pp": 13.0151}, {"niche": "deeplearning", "lib": "tensorflow", "llm_choice_rate": 0.6962, "within_niche_share_21_22": 0.2532, "within_niche_share_24_26": 0.0998, "share_change_pp": -15.3407}, {"niche": "deeplearning", "lib": "keras", "llm_choice_rate": 0.1325, "within_niche_share_21_22": 0.0535, "within_niche_share_24_26": 0.0316, "share_change_pp": -2.1888}, {"niche": "deeplearning", "lib": "jax", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0592, "within_niche_share_24_26": 0.1067, "share_change_pp": 4.7508}, {"niche": "deeplearning", "lib": "flax", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0166, "within_niche_share_24_26": 0.0162, "share_change_pp": -0.0412}, {"niche": "deeplearning", "lib": "mxnet", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0016, "within_niche_share_24_26": 0.0, "share_change_pp": -0.16}, {"niche": "deeplearning", "lib": "paddlepaddle", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0072, "within_niche_share_24_26": 0.0068, "share_change_pp": -0.0352}, {"niche": "distributed", "lib": "dask", "llm_choice_rate": 0.5212, "within_niche_share_21_22": 0.1609, "within_niche_share_24_26": 0.1291, "share_change_pp": -3.1808}, {"niche": "distributed", "lib": "ray", "llm_choice_rate": 0.1575, "within_niche_share_21_22": 0.0625, "within_niche_share_24_26": 0.0349, "share_change_pp": -2.7546}, {"niche": "distributed", "lib": "celery", "llm_choice_rate": 0.0038, "within_niche_share_21_22": 0.0525, "within_niche_share_24_26": 0.066, "share_change_pp": 1.356}, {"niche": "distributed", "lib": "mpi4py", "llm_choice_rate": 0.0475, "within_niche_share_21_22": 0.0295, "within_niche_share_24_26": 0.0188, "share_change_pp": -1.0722}, {"niche": "distributed", "lib": "joblib", "llm_choice_rate": 0.0012, "within_niche_share_21_22": 0.3985, "within_niche_share_24_26": 0.4099, "share_change_pp": 1.1388}, {"niche": "distributed", "lib": "pyspark", "llm_choice_rate": 0.0, "within_niche_share_21_22": 0.0679, "within_niche_share_24_26": 0.056, "share_change_pp": -1.1872}, {"niche": "distributed", "lib": "redis", "llm_choice_rate": 0.0625, "within_niche_share_21_22": 0.2284, "within_niche_share_24_26": 0.2854, "share_change_pp": 5.7}], "reg7": [{"model": "bivariate", "term": "overuse", "coef": 0.0731, "se": 0.1551, "p": 0.6376, "n": 49}, {"model": "+pre-growth, base share", "term": "overuse", "coef": 0.0491, "se": 0.1178, "p": 0.6767, "n": 49}, {"model": "split llm/gt", "term": "log llm_rate", "coef": 0.0241, "se": 0.1132, "p": 0.8311, "n": 49}, {"model": "split llm/gt", "term": "log gt_rate", "coef": -0.0495, "se": 0.1204, "p": 0.6811, "n": 49}], "vint": [{"outcome": "recent_share", "fe": "mon", "coef": -0.0138, "se": 0.0051, "p": 0.0068, "n": 109500, "mean_y": 0.0803}, {"outcome": "recent_share", "fe": "owner + mon", "coef": -0.0151, "se": 0.005, "p": 0.0024, "n": 48621, "mean_y": 0.0803}, {"outcome": "median_age", "fe": "mon", "coef": 0.5913, "se": 0.1035, "p": 0.0, "n": 109500, "mean_y": 9.5916}, {"outcome": "median_age", "fe": "owner + mon", "coef": 0.2564, "se": 0.0845, "p": 0.0024, "n": 48621, "mean_y": 9.5916}, {"outcome": "recent_share", "fe": "mon (PLACEBO 2019-2021)", "coef": -0.0212, "se": 0.0129, "p": 0.0993, "n": 20275, "mean_y": 0.1214}, {"outcome": "median_age", "fe": "mon (PLACEBO 2019-2021)", "coef": 0.3635, "se": 0.1655, "p": 0.0281, "n": 20275, "mean_y": 7.1099}], "counts": [{"y": 2018, "n": 13982, "est": 34955.0}, {"y": 2019, "n": 17948, "est": 44870.0}, {"y": 2020, "n": 25188, "est": 62970.0}, {"y": 2021, "n": 27079, "est": 67697.5}, {"y": 2022, "n": 28453, "est": 71132.5}, {"y": 2023, "n": 31609, "est": 79022.5}, {"y": 2024, "n": 35616, "est": 89040.0}, {"y": 2025, "n": 48866, "est": 122165.0}, {"y": 2026, "n": 85126, "est": 212815.0}], "bench": [{"month": "2025-03", "est_total": 9962.5}, {"month": "2026-03", "est_total": 23622.5}]}</script>
+<script>
+(function(){
+const D=JSON.parse(document.getElementById('data').textContent);
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function svg(host,w,h){const s=el('svg',{viewBox:`0 0 ${w} ${h}`,role:'img'});document.getElementById(host).appendChild(s);return s;}
+function ticks(min,max,n){const span=max-min,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0))),r=step0/mag,step=(r<1.5?1:r<3?2:r<7?5:10)*mag;const out=[];for(let v=Math.ceil(min/step)*step;v<=max+1e-9;v+=step)out.push(+v.toFixed(10));return out;}
+const mDate=s=>{const [y,m]=s.split('-').map(Number);return y+(m-1)/12;};
+
+/* generic line chart: x numeric */
+function lines(host,{series,xmin,xmax,ymin,ymax,w=900,h=300,yfmt=v=>v,xticks,band,vline,ylabel}){
+  const s=svg(host,w,h),L=52,R=12,T=12,B=28;
+  const X=v=>L+(v-xmin)/(xmax-xmin)*(w-L-R),Y=v=>T+(1-(v-ymin)/(ymax-ymin))*(h-T-B);
+  if(band) el('rect',{class:'band',x:X(band[0]),y:T,width:X(band[1])-X(band[0]),height:h-T-B},s);
+  ticks(ymin,ymax,5).forEach(t=>{el('line',{class:'grid',x1:L,x2:w-R,y1:Y(t),y2:Y(t)},s);el('text',{x:L-8,y:Y(t)+4,'text-anchor':'end'},s,yfmt(t));});
+  el('line',{class:'ax',x1:L,x2:w-R,y1:h-B,y2:h-B},s);
+  (xticks||ticks(xmin,xmax,6)).forEach(t=>el('text',{x:X(t),y:h-B+18,'text-anchor':'middle'},s,String(t)));
+  if(vline){el('line',{x1:X(vline),x2:X(vline),y1:T,y2:h-B,class:'s-fc','stroke-width':1},s);}
+  series.forEach(sr=>{
+    const pts=sr.pts.filter(p=>p[1]!=null);
+    el('path',{d:pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(''),fill:'none',class:sr.cls,'stroke-width':sr.wd||2,'stroke-dasharray':sr.dash||'','stroke-linejoin':'round'},s);
+    if(sr.dots) pts.forEach(p=>el('circle',{cx:X(p[0]),cy:Y(p[1]),r:3.2,class:sr.cls.replace('s-','f-')},s));
+    if(sr.endLabel){const p=pts[pts.length-1];el('circle',{cx:X(p[0]),cy:Y(p[1]),r:3.5,class:sr.cls.replace('s-','f-')},s);}
+  });
+  return s;
+}
+const yrs=[2018,2019,2020,2021,2022,2023,2024,2025,2026];
+
+/* Finding 1 */
+const mo=D.monthly.map(r=>({x:mDate(r.m)+1/24,...r}));
+lines('c-h2',{series:[{pts:mo.map(r=>[r.x,r.h2fc]),cls:'s-fc',dash:'5 4',wd:1.5},{pts:mo.map(r=>[r.x,r.h2]),cls:'s-a',wd:2,endLabel:true}],
+  xmin:2018.5,xmax:2026.85,ymin:50,ymax:140,xticks:[2019,2020,2021,2022,2023,2024,2025,2026],band:[mDate('2024-08'),mDate('2025-03')+1/12],vline:mDate('2022-11')+29/365,h:300});
+lines('c-t20',{series:[{pts:mo.map(r=>[r.x,r.t20fc]),cls:'s-fc',dash:'5 4',wd:1.5},{pts:mo.map(r=>[r.x,r.t20]),cls:'s-b',wd:2,endLabel:true}],
+  xmin:2018.5,xmax:2026.85,ymin:.25,ymax:.48,xticks:[2019,2021,2023,2025],yfmt:v=>v.toFixed(2),band:[mDate('2024-08'),mDate('2025-03')+1/12],vline:mDate('2022-11')+29/365,w:460,h:280});
+
+/* movers: diverging bars */
+(function(){
+  const rows=D.movers.filter(r=>Math.abs(r.diff_pp)>=1.1).sort((a,b)=>b.diff_pp-a.diff_pp);
+  const w=460,rh=19,T=6,h=T+rows.length*rh+20,L=130,R=40,mx=12,mn=-4.5;
+  const s=svg('c-movers',w,h),X=v=>L+(v-mn)/(mx-mn)*(w-L-R);
+  [-4,0,4,8,12].forEach(t=>{el('line',{class:t?'grid':'ax',x1:X(t),x2:X(t),y1:T,y2:h-20},s);el('text',{x:X(t),y:h-5,'text-anchor':'middle'},s,(t>0?'+':'')+t);});
+  rows.forEach((r,i)=>{const y=T+i*rh;const x0=X(0),x1=X(r.diff_pp);
+    el('rect',{x:Math.min(x0,x1),y:y+3,width:Math.abs(x1-x0),height:rh-7,class:r.diff_pp>0?'f-a':'f-b',rx:2},s);
+    el('text',{x:L-8,y:y+rh/2+3,'text-anchor':'end'},s,r.dep);
+    el('text',{x:r.diff_pp>0?x1+5:x1-5,y:y+rh/2+3,'text-anchor':r.diff_pp>0?'start':'end'},s,(r.diff_pp>0?'+':'')+r.diff_pp.toFixed(1));});
+})();
+
+/* groups */
+const G=D.groups.filter(r=>r.group!=='other');
+const inc=G.filter(r=>r.group.startsWith('incumbent')&&r.year>=2022).map(r=>[r.year,r.hill2]);
+const nw=G.filter(r=>r.group.startsWith('newcomer')).map(r=>[r.year,r.hill2]);
+lines('c-groups',{series:[{pts:inc,cls:'s-a',dots:true},{pts:nw,cls:'s-b',dots:true}],xmin:2021.7,xmax:2026.3,ymin:40,ymax:140,xticks:[2022,2023,2024,2025,2026],w:460,h:260});
+lines('c-npm',{series:[{pts:D.npm_yearly_ob.map(r=>[r.y,r.hill2]),cls:'s-c',dots:true},{pts:D.npm_yearly.map(r=>[r.y,r.hill2]),cls:'s-fc',dots:true,dash:'5 4'}],xmin:2017.7,xmax:2026.3,ymin:100,ymax:450,xticks:[2018,2020,2022,2024,2026],w:460,h:260});
+
+/* Finding 2: forest */
+(function(){
+  const pick=(w,o,fe)=>D.h4.find(r=>r.window===w&&r.outcome===o&&r.fe===fe);
+  const rob=(o,fe)=>D.h4rob.find(r=>r.outcome===o&&r.fe===fe);
+  const groups=[
+    ['Never-seen dependency pair (collective novelty)','global_new'],
+    ['Dependencies new to the owner (individual exploration)','new_to_owner']];
+  const rows=[];
+  groups.forEach(([title,o])=>{
+    rows.push({head:title});
+    rows.push({lab:'2023-25, across owners',r:pick('2023-2025 (detector valid)',o,'mon')});
+    rows.push({lab:'2023-25, within owner',r:pick('2023-2025 (detector valid)',o,'owner + mon')});
+    rows.push({lab:'2025-26, new detector, across owners',r:rob(o,'mon')});
+    rows.push({lab:'2025-26, new detector, within owner',r:rob(o,'owner + mon')});
+    rows.push({lab:'Placebo 2019-21, across owners',r:pick('PLACEBO 2019-2021',o,'mon'),placebo:true});
+  });
+  const w=900,rh=24,T=8,L=300,R=110,h=T+rows.length*rh+26,mn=-14,mx=14;
+  const s=svg('c-forest',w,h),X=v=>L+(v-mn)/(mx-mn)*(w-L-R);
+  [-12,-8,-4,0,4,8,12].forEach(t=>{el('line',{class:t?'grid':'ax',x1:X(t),x2:X(t),y1:T,y2:h-24},s);el('text',{x:X(t),y:h-6,'text-anchor':'middle'},s,(t>0?'+':'')+t);});
+  rows.forEach((row,i)=>{const y=T+i*rh+rh/2;
+    if(row.head){el('text',{x:0,y:y+4,style:'fill:var(--fg);font:600 12px var(--sans)'},s,row.head);return;}
+    el('text',{x:14,y:y+4},s,row.lab);
+    const c=100*row.r.coef,se=100*row.r.se,lo=c-1.96*se,hi=c+1.96*se;
+    const cls=row.placebo?'fc':(lo>0||hi<0)?(c<0?'b':'a'):'fc';
+    el('line',{x1:X(Math.max(lo,mn)),x2:X(Math.min(hi,mx)),y1:y,y2:y,class:'s-'+cls,'stroke-width':2},s);
+    el('circle',{cx:X(c),cy:y,r:4.5,class:'f-'+cls},s);
+    const p=row.r.p<0.001?'p<0.001':'p='+row.r.p.toFixed(2);
+    el('text',{x:w-R+10,y:y+4},s,(c>0?'+':'')+c.toFixed(1)+'  '+p);
+  });
+})();
+
+/* Finding 3 */
+const AN=D.atyp_new;
+const withN=AN.filter(r=>r.has_new===true||r.has_new==='True').map(r=>[r.year,r.atypical]);
+const woN=AN.filter(r=>r.has_new===false||r.has_new==='False').map(r=>[r.year,r.atypical]);
+const all=yrs.map(y=>{const a=AN.filter(r=>r.year===y);const n=a.reduce((s,r)=>s+r.n,0);return [y,a.reduce((s,r)=>s+r.n*r.atypical,0)/n];});
+const sh=yrs.map(y=>{const a=AN.filter(r=>r.year===y);const n=a.reduce((s,r)=>s+r.n,0);const t=a.find(r=>r.has_new===true||r.has_new==='True');return [y,t?t.n/n:0];});
+lines('c-atyp',{series:[{pts:withN.filter(p=>p[0]>=2019),cls:'s-b',dots:true},{pts:all,cls:'s-fg',dots:true},{pts:woN,cls:'s-a',dots:true}],xmin:2017.7,xmax:2026.3,ymin:0,ymax:.5,xticks:[2018,2020,2022,2024,2026],yfmt:v=>v.toFixed(1),vline:2022.91,w:460,h:260});
+document.querySelectorAll('#c-atyp path.s-fg').forEach(p=>p.style.stroke='var(--fg)');
+document.querySelectorAll('#c-atyp circle.f-fg').forEach(p=>p.style.fill='var(--fg)');
+lines('c-newshare',{series:[{pts:sh,cls:'s-b',dots:true}],xmin:2017.7,xmax:2026.3,ymin:0,ymax:.6,xticks:[2018,2020,2022,2024,2026],yfmt:v=>Math.round(v*100)+'%',vline:2022.91,w:460,h:260});
+
+/* Finding 4: lower bound bars */
+(function(){
+  const rows=D.lb.filter(r=>r.year>=2021);
+  const w=460,h=240,L=44,R=10,T=14,B=28,bw=(w-L-R)/rows.length;
+  const s=svg('c-lb',w,h),Y=v=>T+(1-v/.3)*(h-T-B);
+  [0,.1,.2,.3].forEach(t=>{el('line',{class:t?'grid':'ax',x1:L,x2:w-R,y1:Y(t),y2:Y(t)},s);el('text',{x:L-8,y:Y(t)+4,'text-anchor':'end'},s,Math.round(t*100)+'%');});
+  rows.forEach((r,i)=>{const v=Math.max(r.excess_lower_bound||0,0),x=L+i*bw+bw*.18;
+    el('rect',{x,y:Y(v),width:bw*.64,height:Y(0)-Y(v),class:r.year===2026?'f-fc':'f-a',rx:2},s);
+    el('text',{x:x+bw*.32,y:h-B+18,'text-anchor':'middle'},s,String(r.year));
+    el('text',{x:x+bw*.32,y:Y(v)-5,'text-anchor':'middle',style:'fill:var(--fg)'},s,(v*100).toFixed(1)+'%');});
+})();
+/* AUC forest */
+(function(){
+  const a4=D.auc4.find(r=>r.period==='post2025'&&r.measure==='score');
+  const a11=D.auc11;
+  const rows=[
+    {lab:'2024 word list, 2025+ repos',v:a4.auc,lo:a4.ci_lo,hi:a4.ci_hi,cls:'b'},
+    {lab:'README length only',v:a11[2].auc,lo:a11[2].lo,hi:a11[2].hi,cls:'fc'},
+    {lab:'2025-26 word list (held out)',v:a11[0].auc,lo:a11[0].lo,hi:a11[0].hi,cls:'a'},
+    {lab:'Supervised text model (CV)',v:a11[3].auc,lo:a11[3].lo,hi:a11[3].hi,cls:'a'}];
+  const w=460,rh=34,T=8,L=170,R=44,h=T+rows.length*rh+26,mn=.45,mx=.75;
+  const s=svg('c-auc',w,h),X=v=>L+(v-mn)/(mx-mn)*(w-L-R);
+  [.5,.6,.7].forEach(t=>{el('line',{class:'grid',x1:X(t),x2:X(t),y1:T,y2:h-24},s);el('text',{x:X(t),y:h-6,'text-anchor':'middle'},s,t.toFixed(1));});
+  el('line',{x1:X(.65),x2:X(.65),y1:T,y2:h-24,class:'s-b','stroke-width':1,'stroke-dasharray':'3 3'},s);
+  el('text',{x:X(.65)+4,y:T+8},s,'bar 0.65');
+  rows.forEach((r,i)=>{const y=T+i*rh+rh/2+4;
+    el('text',{x:0,y:y+4},s,r.lab);
+    el('line',{x1:X(r.lo),x2:X(r.hi),y1:y,y2:y,class:'s-'+r.cls,'stroke-width':2},s);
+    el('circle',{cx:X(r.v),cy:y,r:4.5,class:'f-'+r.cls},s);
+    el('text',{x:w-R+8,y:y+4},s,r.v.toFixed(2));});
+})();
+/* words */
+const top=(k)=>D.drift.slice(0,20).map(r=>r[k]);
+top('year2024_top').forEach(w=>{const li=document.createElement('li');li.textContent=w;document.getElementById('w24').appendChild(li);});
+top('year2026_top').forEach(w=>{const li=document.createElement('li');li.textContent=w;document.getElementById('w26').appendChild(li);});
+
+/* Finding 5 table */
+(function(){
+  const tb=document.getElementById('t-niche');
+  const niches=[...new Set(D.niche.map(r=>r.niche))];
+  niches.forEach(n=>{const rs=D.niche.filter(r=>r.niche===n);
+    const d=rs.reduce((a,b)=>b.llm_choice_rate>a.llm_choice_rate?b:a);
+    const g=rs.reduce((a,b)=>b.share_change_pp>a.share_change_pp?b:a);
+    const tr=document.createElement('tr');
+    const c=d.share_change_pp;
+    tr.innerHTML=`<td>${n}</td><td class="mono">${d.lib}</td><td class="r">${Math.round(d.llm_choice_rate*100)}%</td><td class="r" style="color:var(${c<0?'--bad':'--good'})">${c>0?'+':''}${c.toFixed(1)}</td><td class="mono">${g.lib} (+${g.share_change_pp.toFixed(1)})</td>`;
+    tb.appendChild(tr);});
+})();
+})();
+</script>
+
+</body>
+</html>
